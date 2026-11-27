@@ -1,0 +1,81 @@
+# Example daily plan for a liquid milk plant.
+# Compositions are % w/w. Quantities can be given in litres (_litres) or kg (_kg);
+# prices/costs per litre (_per_litre) or per kg (_per_kg). Densities are
+# estimated from composition unless you supply a measured `density` (kg/L).
+name: example_daily_plan
+
+sources:
+  - name: silo_A
+    available_litres: 100000
+    cost_per_litre: 0.60
+    composition: {fat: 4.20, protein: 3.40, snf: 8.90}
+  - name: silo_B
+    available_litres: 60000
+    cost_per_litre: 0.55
+    composition: {fat: 3.80, protein: 3.20, snf: 8.70}
+
+ingredients:
+  - name: smp              # skim milk powder for protein / SNF fortification
+    available_kg: 2000
+    cost_per_kg: 4.50
+    composition: {fat: 0.8, protein: 34.0, snf: 95.2}
+
+separators:
+  - name: sep1
+    feeds: [silo_A, silo_B]
+    cream_fat: 40.0
+    skim_fat: 0.05
+    capacity_litres: 120000
+    cost_per_litre: 0.005
+    loss_pct: 0.1          # desludge / line loss, removed pro-rata from all components
+
+products:
+  - name: full_cream
+    price_per_litre: 1.20
+    min_litres: 40000
+    max_litres: 70000
+    spec:
+      fat: 3.40            # number = exact target
+      protein: {min: 3.20}
+      snf: {min: 8.50}
+
+  - name: lite
+    price_per_litre: 1.25
+    min_litres: 20000
+    max_litres: 40000
+    spec:
+      fat: {min: 1.40, max: 1.60}
+      protein: {min: 3.50}
+      snf: {min: 9.00}
+    max_inclusion: {smp: 2.0}
+
+  - name: skim
+    price_per_litre: 1.15
+    min_litres: 10000
+    max_litres: 30000
+    spec:
+      fat: {max: 0.15}
+      protein: {min: 3.80}
+      snf: {min: 9.50}
+    max_inclusion: {smp: 3.0}
+
+  - name: cream_35
+    price_per_litre: 4.50
+    max_litres: 5000
+    spec:
+      fat: {min: 35.0, max: 35.5}
+    streams: [sep1.cream, sep1.skim, silo_A, silo_B]
+
+  # Outlets for surplus - every kg of separator output must go somewhere.
+  - name: bulk_cream
+    price_per_kg: 3.10
+    spec:
+      fat: {min: 40.0}
+    streams: [sep1.cream]
+
+  - name: bulk_skim
+    price_per_litre: 0.42
+    spec:
+      fat: {max: 0.10}
+      snf: {min: 8.60}     # without an SNF floor the optimiser would happily sell water
+    streams: [sep1.skim]

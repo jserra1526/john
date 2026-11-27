@@ -1,0 +1,3 @@
+pulp>=2.7,<3   # 2.x bundles the CBC solver; 3.x/4.x need a separately installed solver
+pyyaml>=6
+pytest>=7
