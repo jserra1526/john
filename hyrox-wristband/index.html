@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melbourne 1:18 Wristband</title>
+<meta name="claude:search" content="A printable race-day wristband and pocket card for a 1:18:00 fitness race finish over eight runs and eight stations. Shows the target time on entering each station, the time to leave it, and run lap paces. Prints three cut-out wrist strips and two compact cards on one landscape A4 sheet, like a marathon pace band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday race-day kit, loud but exact
+   IDEA a marathon pace band: a paper strip wrapped round the wrist, read mid-race
+   PICTURE the band itself at real size, then the pocket card
+   COLOUR black page, white paper band, race yellow #ffe600 marking halfway and the finish
+   TYPE Barlow Condensed 800 for times + Barlow for labels
+   LAYOUT title, band full width (scrolls sideways on a phone), card + print steps beside each other, stacking below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2ee,#101010);--ink:light-dark(#111,#f2f2ee);--mute:light-dark(#555,#a8a8a0);--y:#ffe600;--paper:#fff;--pink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 24px;color:var(--mute);max-width:62ch}
+h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+.scroll{overflow-x:auto;padding-bottom:10px}
+.wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:32px;align-items:start}
+.steps{margin:0;padding-left:1.2em;max-width:52ch}
+.steps li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+/* the paper band: real mm sizes so print matches screen */
+.wb{display:flex;width:240mm;height:30mm;background:var(--paper);color:#111;border:.3mm solid #111;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
+.cap{width:40mm;background:#111;color:#fff;padding:2mm 2.5mm;display:flex;flex-direction:column;justify-content:space-between}
+.cap b{font:800 9mm/1 "Barlow Condensed",sans-serif;color:var(--y)}
+.cap span{font:600 2.7mm/1.15 Barlow,sans-serif}
+.c{width:25mm;border-left:.3mm solid #111;padding:1.6mm 1.6mm 1.4mm;display:flex;flex-direction:column;justify-content:space-between}
+.c.hl{background:var(--y)}
+.st{font:700 2.9mm/1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden}
+.st i{font-style:normal;display:inline-block;background:#111;color:#fff;border-radius:.6mm;padding:.2mm .9mm;margin-right:.8mm}
+.in{font:800 8mm/1 "Barlow Condensed",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.out{font:500 2.8mm/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.out b{font-weight:800}
+/* pocket card */
+.card{width:95mm;background:var(--paper);color:#111;border:.3mm solid #111;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
+.ch{display:flex;justify-content:space-between;align-items:baseline;background:#111;color:#fff;padding:1.6mm 2.4mm}
+.ch b{font:800 7mm/1 "Barlow Condensed",sans-serif;color:var(--y)}
+.ch span{font:600 2.8mm/1.2 Barlow,sans-serif;text-align:right}
+.cg{display:grid;grid-template-columns:repeat(4,1fr)}
+.cg .c{width:auto;height:19mm;border-top:.3mm solid #111}
+.cg .c:nth-child(4n+1){border-left:0}
+.cf{border-top:.3mm solid #111;padding:1.2mm 2.4mm;font:600 2.8mm/1.25 Barlow,sans-serif}
+.sheet{display:none}
+@media(max-width:600px){.wrap{grid-template-columns:minmax(0,1fr)}.cardbox{overflow-x:auto}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#fff}
+  .screen{display:none}
+  .sheet{display:flex;flex-direction:column;gap:5mm}
+  .sheet .row{display:flex;gap:6mm}
+  .cut{width:fit-content;outline:.3mm dashed #888;outline-offset:1.5mm}
+}
+</style>
+</head>
+<body>
+<main class="screen">
+  <section class="band">
+    <h1>Melbourne 1:18 wristband</h1>
+    <p class="lead">The big number is your target clock time when you finish each run and enter the station. Underneath is when you should be leaving it. Men's Open, MCEC course, runs at 4:55/km.</p>
+    <div class="scroll" id="bandPrev"></div>
+    <div class="wrap">
+      <div class="cardbox">
+        <h2>Pocket card</h2>
+        <div id="cardPrev"></div>
+      </div>
+      <div>
+        <h2>To print</h2>
+        <ol class="steps">
+          <li>Open this page in its own browser tab and press Ctrl+P (Cmd+P on a Mac).</li>
+          <li>Set scale to 100% (or "Actual size") and turn on background graphics so the black and yellow print.</li>
+          <li>One landscape A4 sheet gives you three wrist bands and two pocket cards. Cut along the dashed lines.</li>
+          <li>Cover the band in clear packing tape so sweat doesn't smudge it, then tape it round your wrist with the times facing you.</li>
+        </ol>
+        <p class="note">Yellow marks halfway (burpee broad jumps) and the final wall balls. Lap pace on the course: Run 1 in 6:08, every run after in 4:05.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sheet" id="sheet"></div>
+<script>
+{
+  const GOAL='1:18:00';
+  const S=[
+    ['SkiErg','6:08','11:37'],
+    ['Sled push','15:42','20:41'],
+    ['Sled pull','24:46','31:09'],
+    ['Burpee BJ','35:14','40:18',1],
+    ['Row','44:23','50:02'],
+    ['Farmers','54:07','57:04'],
+    ['Lunges','1:01:09','1:06:24'],
+    ['Wall balls','1:10:29','1:18:00',1]
+  ];
+  const cell=([n,i,o,h],k)=>`<div class="c${h?' hl':''}"><div class="st"><i>${k+1}</i>${n}</div><div class="in">${i}</div><div class="out">out <b>${o}</b></div></div>`;
+  const band=()=>`<div class="wb"><div class="cap"><b>${GOAL}</b><span>Run 1: 6:08<br>Runs 2–8: 4:05<br>Wall balls ≤ 6:00</span></div>${S.map(cell).join('')}</div>`;
+  const card=()=>`<div class="card"><div class="ch"><b>${GOAL}</b><span>HYROX Melbourne · Men's Open<br>Time at IN · out time below</span></div><div class="cg">${S.map(cell).join('')}</div><div class="cf">Run 1 6:08 · Runs 2–8 4:05 (4:55/km) · Roxzone jog ~6:17/km<br>Behind at halfway? Run 4:50s to win back ~20 s</div></div>`;
+  document.getElementById('bandPrev').innerHTML=band();
+  document.getElementById('cardPrev').innerHTML=card();
+  const cut=h=>`<div class="cut">${h}</div>`;
+  document.getElementById('sheet').innerHTML=
+    [band(),band(),band()].map(cut).join('')+
+    `<div class="row">${cut(card())}${cut(card())}</div>`;
+}
+</script>
+</body>
+</html>
