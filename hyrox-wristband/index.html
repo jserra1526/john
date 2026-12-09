@@ -30,10 +30,10 @@ h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
 .steps li{margin-bottom:6px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 /* the paper band: real mm sizes so print matches screen */
-.wb{display:flex;width:240mm;height:30mm;background:var(--paper);color:#111;border:.3mm solid #111;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
-.cap{width:40mm;background:#111;color:#fff;padding:2mm 2.5mm;display:flex;flex-direction:column;justify-content:space-between}
-.cap b{font:800 9mm/1 "Barlow Condensed",sans-serif;color:var(--y)}
-.cap span{font:600 2.7mm/1.15 Barlow,sans-serif}
+.wb{display:flex;width:180mm;height:26mm;background:var(--paper);color:#111;border:.3mm solid #111;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
+.cap{width:28mm;background:#111;color:#fff;padding:1.6mm 1.8mm;display:flex;flex-direction:column;justify-content:space-between}
+.cap b{font:800 6.6mm/1 "Barlow Condensed",sans-serif;color:var(--y)}
+.cap span{font:600 2.4mm/1.15 Barlow,sans-serif}
 .c{width:25mm;border-left:.3mm solid #111;padding:1.6mm 1.6mm 1.4mm;display:flex;flex-direction:column;justify-content:space-between}
 .c.hl{background:var(--y)}
 .st{font:700 2.9mm/1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden}
@@ -41,6 +41,10 @@ h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
 .in{font:800 8mm/1 "Barlow Condensed",sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .out{font:500 2.8mm/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .out b{font-weight:800}
+.wb .c{width:19mm;padding:1.3mm 1.2mm 1.2mm}
+.wb .in{font-size:6.2mm}
+.wb .st{font-size:2.6mm}
+.wb .out{font-size:2.5mm}
 /* pocket card */
 .card{width:95mm;background:var(--paper);color:#111;border:.3mm solid #111;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;flex:none}
 .ch{display:flex;justify-content:space-between;align-items:baseline;background:#111;color:#fff;padding:1.6mm 2.4mm}
@@ -78,7 +82,7 @@ h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
         <ol class="steps">
           <li>Open this page in its own browser tab and press Ctrl+P (Cmd+P on a Mac).</li>
           <li>Set scale to 100% (or "Actual size") and turn on background graphics so the black and yellow print.</li>
-          <li>One landscape A4 sheet gives you three wrist bands and two pocket cards. Cut along the dashed lines.</li>
+          <li>One landscape A4 sheet gives you three 18 cm wrist bands and two pocket cards. Cut along the dashed lines.</li>
           <li>Cover the band in clear packing tape so sweat doesn't smudge it, then tape it round your wrist with the times facing you.</li>
         </ol>
         <p class="note">Yellow marks halfway (burpee broad jumps) and the final wall balls. Lap pace on the course: Run 1 in 6:08, every run after in 4:05.</p>
@@ -98,10 +102,10 @@ h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
     ['Row','44:23','50:02'],
     ['Farmers','54:07','57:04'],
     ['Lunges','1:01:09','1:06:24'],
-    ['Wall balls','1:10:29','1:18:00',1]
+    ['Wall ball','1:10:29','1:18:00',1]
   ];
   const cell=([n,i,o,h],k)=>`<div class="c${h?' hl':''}"><div class="st"><i>${k+1}</i>${n}</div><div class="in">${i}</div><div class="out">out <b>${o}</b></div></div>`;
-  const band=()=>`<div class="wb"><div class="cap"><b>${GOAL}</b><span>Run 1: 6:08<br>Runs 2–8: 4:05<br>Wall balls ≤ 6:00</span></div>${S.map(cell).join('')}</div>`;
+  const band=()=>`<div class="wb"><div class="cap"><b>${GOAL}</b><span>Run 1: 6:08<br>Runs 2–8: 4:05<br>WB ≤ 6:00</span></div>${S.map(cell).join('')}</div>`;
   const card=()=>`<div class="card"><div class="ch"><b>${GOAL}</b><span>HYROX Melbourne · Men's Open<br>Time at IN · out time below</span></div><div class="cg">${S.map(cell).join('')}</div><div class="cf">Run 1 6:08 · Runs 2–8 4:05 (4:55/km) · Roxzone jog ~6:17/km<br>Behind at halfway? Run 4:50s to win back ~20 s</div></div>`;
   document.getElementById('bandPrev').innerHTML=band();
   document.getElementById('cardPrev').innerHTML=card();
