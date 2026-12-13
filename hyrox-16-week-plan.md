@@ -10,16 +10,16 @@
 
 | Finding | Melbourne | Next-race target | What changes in the plan |
 |---|---|---|---|
-| **Roxzone** (walking in and out of stations) | 8:25 timed, ≈ 9:35 including the wall-ball walk-in | −1:30 to −2:00 by jogging the whole corridor | Transitions are jogged and **timed in every Saturday session** (Roxzone rule below) |
-| **Late fade:** lunges → run 8 → wall balls | Lunges 5:17 · run 8 ≈ 4:30 · wall balls 6:09 | Lunges ≤ 5:00 · run 8 ≤ 4:15 · wall balls ≤ 5:45 (≈ −1:00) | Monday finishers become lunges + wall balls all block; Thursday wall-ball volume progression; Week 6 and Week 10 Saturdays target the back end |
+| **Roxzone** (8 × 100 m) | 9:31, of which ~6:10 was stop-start at the stations | ≤ 8:00 (−1:30): faster station entry and exit, especially sleds and carries | Transitions practised and **timed in every Saturday session** (Roxzone rule below) |
+| **Late fade:** lunges → run 8 → wall balls | Lunges 5:17 · run 8 4:36 · wall balls 6:09 | Lunges ≤ 5:00 · run 8 ≤ 4:15 · wall balls ≤ 5:45 (≈ −1:00) | Monday finishers become lunges + wall balls all block; Thursday wall-ball volume progression; Week 6 and Week 10 Saturdays target the back end |
 | **Sled pull** | 3:39 | ≤ 3:05 (−0:35) | Sled-pull technique and heavy pulls every Thursday |
 | **Runs 2–7** | 3:59–4:12 | Hold ~4:00/km | No change: even pacing was your strength. Race pace stays ~4:00/km |
 
-If all three land, that's roughly 3½ minutes, or about 1:14:45. Getting to 1:14 also needs slightly faster running (~3:55/km).
+Those three, plus runs held at ~4:00/km (Melbourne runs 2–7 averaged 4:05), add up to about 3½ minutes, or ~1:14:30. Getting to 1:14 needs ~3:55/km running.
 
-*Note:* Melbourne's Roxzone is one long corridor (IN at one end, OUT at the other), so about a minute per station is fixed by the layout. Part of the time is unavoidable; the win is jogging it instead of walking. Run 8's 5:42 includes the full corridor walk to wall balls, so run 8 itself was about 4:30. Details are in `race-log.md` under Course notes.
+*Standardised:* every run is counted as 1 km and every Roxzone as 100 m. Run 8's 5:42 included the Roxzone into wall balls, so run 8 itself was ~4:36. Full table in `race-log.md`.
 
-**Roxzone rule (every Saturday session from Week 2):** jog every walk-in and walk-out at an easy pace and time them. In the gym, mark out a fixed transition (e.g. ~100–150 m in and out) so you can see the time come down. Leave each station the moment you finish, especially the sleds: in Melbourne, sled push and sled pull each cost ~30 s more in and out than the stations around them.
+**Roxzone rule (every Saturday session from Week 2):** run a marked 100 m into every station and out of it, and time it from the end of the run to the start of the station plus from the end of the station to the start of the next run. Target **≤ 1:00 per station** (Melbourne average 1:11). Rehearse the stop-start as well: step straight onto the erg with the strap pre-set, grab the sled handles or rope and go, pick up the farmers bells and sandbag without settling first, and start running the moment you put them down. Sleds and carries had the most to gain in Melbourne (~1:20–1:30 each).
 
 **Before Week 1:** take 1–2 weeks of recovery after Melbourne: easy Z2 running and erging, mobility, no intervals and no heavy lifting. Start Week 1 when your legs feel normal on stairs and your resting heart rate is back to baseline.
 
@@ -208,7 +208,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 ## 8. Race-day strategy
 
 - **Runs:** target ~4:00/km. Start Run 1 at RP +5 s/km. Your goal is the Melbourne runs 2–7 pattern, extended to run 8: **cap run 8 at 4:15**.
-- **Roxzone:** jog through it and don't walk. Leave each station the moment you finish. Melbourne cost 8:25 timed (≈ 9:35 with the wall-ball walk-in); jogging it should save 1:30–2:00 on a similar layout.
+- **Roxzone:** keep it moving through the station entry and exit, not just the running. Melbourne was 9:31 for 8 × 100 m; the target is ≤ 8:00.
 - **SkiErg / Row:** settle at a sustainable pace (~your benchmark 1000 m pace +4–6 s/500 m). Breathe, don't sprint.
 - **Sleds:** short, choppy steps for the push. For the pull, lean back, use long hand-over-hand pulls, drive with the legs, and keep the rope moving. Target ≤ 3:05 (Melbourne: 3:39).
 - **Burpee broad jumps:** steady rhythm beats fast bursts.
