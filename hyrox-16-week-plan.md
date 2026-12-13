@@ -1,7 +1,25 @@
-# 16-Week HYROX Plan — Open Singles
+# 16-Week HYROX Plan — Open Singles (v2, after Melbourne 2026)
 
-**Built for:** an experienced hybrid athlete (has raced HYROX), training **6 days/week**, with full access to a **HYROX-style gym** (SkiErg, rower, sled, wall balls, sandbag, kettlebells).
-**Goal:** a faster Open finish time. Race day = **Saturday of Week 16**.
+**Built for:** Open Men 55–59, training **6 days/week**, with full access to a **HYROX-style gym** (SkiErg, rower, sled, wall balls, sandbag, kettlebells).
+**Starting point:** 2026 HYROX Melbourne: **1:18:09**, 5th in age group (full splits in [`race-log.md`](race-log.md)).
+**Goal:** **sub-1:15** at the next race (stretch goal: 1:13). Race day = **Saturday of Week 16**.
+
+---
+
+## 0. What Melbourne showed, and what this plan changes
+
+| Finding | Melbourne | Next-race target | What changes in the plan |
+|---|---|---|---|
+| **Roxzone** (walking in and out of stations) | 8:25 | ≤ 5:30 (−3:00) | Transitions are jogged and **timed in every Saturday session** (Roxzone rule below) |
+| **Late fade:** lunges → run 8 → wall balls | 17:08 | ≤ 15:15 (−1:50) | Monday finishers become lunges + wall balls all block; Thursday wall-ball volume progression; Week 6 and Week 10 Saturdays target the back end |
+| **Sled pull** | 3:39 | ≤ 3:05 (−0:35) | Sled-pull technique and heavy pulls every Thursday |
+| **Runs 2–7** | 3:59–4:12 | Hold ~4:00/km | No change: even pacing was your strength. Race pace stays ~4:00/km |
+
+If all three land, that's about 5½ minutes, or roughly 1:12:45. Sub-1:15 leaves room for one of them to fall short.
+
+**Roxzone rule (every Saturday session from Week 2):** jog every walk-in and walk-out, and time them. Target **≤ 40 s per station, in and out combined** (8 × 40 s = 5:20). Leave each station the moment you finish. In Melbourne your exits after the SkiErg, sled push and sled pull took 0:53, 1:21 and 1:01.
+
+**Before Week 1:** take 1–2 weeks of recovery after Melbourne: easy Z2 running and erging, mobility, no intervals and no heavy lifting. Start Week 1 when your legs feel normal on stairs and your resting heart rate is back to baseline.
 
 ---
 
@@ -14,10 +32,12 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 | **Easy / Z2** | 5k pace + 75–90 s/km | Conversational, nasal-breathing possible |
 | **Tempo** | 5k pace + 25–35 s/km | Comfortably hard, ~1 hr race effort |
 | **Threshold** | 5k pace + 12–20 s/km | Hard but controlled, 3–4 word answers |
-| **Race pace (RP)** | Your target 1 km split in HYROX (usually 5k pace + 20–40 s/km) | What you'll hold between stations |
+| **Race pace (RP)** | Your target 1 km split in HYROX. **Start from ~4:00/km** (your Melbourne runs 2–7 averaged 4:05), then sanity-check it against the 5k TT (usually 5k pace + 20–40 s/km) | What you'll hold between stations |
 | **VO2** | 5k pace or slightly faster | Very hard, short reps only |
 
-**Week 1 station benchmarks** (Saturday, fresh, full rest between): 1000 m SkiErg · 1000 m Row · 100 wall balls for time · 50 m sled push + 50 m sled pull at race weight (time each). Re-test in Week 9 (inside the full sim) and Week 13.
+**Week 1 station benchmarks** (Saturday, fresh, full rest between): 1000 m SkiErg · 1000 m Row · 100 wall balls for time · 50 m sled push + 50 m sled pull at race weight (time each) · 100 m sandbag lunges for time. Re-test in Week 9 (inside the full sim) and Week 13.
+
+**Melbourne in-race stations (fatigued) for comparison:** Ski 4:43 · Push 2:44 · Pull 3:39 · BBJ 4:36 · Row 4:39 · Farmers 1:43 · Lunges 5:17 · Wall balls 6:09 (includes the finish).
 
 ### Open race weights (for reference)
 
@@ -56,7 +76,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 - Romanian deadlift 3 × 8
 - Bulgarian split squat 3 × 10/leg
 - Heavy sled push 4 × 20 m (≈ race weight +20–40 kg)
-- **Finisher:** 3 rounds — 400 m run @ RP + 20 wall balls
+- **Finisher (back-end):** 3 rounds — 25 m sandbag lunges @ race weight + 400 m run @ RP + 20 wall balls
 
 ### Strength B (Thu)
 - Trap-bar deadlift 4 × 5
@@ -64,7 +84,8 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 - Pull-ups 4 × max (or weighted 4 × 6)
 - Bent-over row 3 × 10
 - Farmers carry 4 × 40 m (heavier than race weight)
-- **Station work:** 5 × 250 m SkiErg hard, 1 min rest · 3 × 25 wall balls unbroken
+- **Sled pull technique:** 6 × 15 m @ race weight, 60 s rest. Lean back, long arm pulls hand over hand, and drive through the legs. Keep the rope moving, with no stalls between pulls
+- **Station work:** 5 × 250 m SkiErg hard, 1 min rest · 4 × 25 wall balls unbroken, 60 s rest
 
 ### Wed (aerobic)
 30–40 min Z2 run + 20 min alternating SkiErg/Row (5 min each, Z2).
@@ -88,7 +109,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 - Back squat 5 × 5 @ 75–80%
 - RDL 4 × 6
 - Walking lunges with sandbag 4 × 30 m (race weight +5–10 kg)
-- **Finisher:** 4 rounds — 1 km run @ RP + 50 m heavy sled push
+- **Finisher (back-end):** 3 rounds — 50 m sandbag lunges @ race weight + 1 km run @ RP + 30 wall balls
 
 ### Strength B (Thu)
 - Trap-bar deadlift 5 × 4
@@ -96,6 +117,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 - Weighted pull-ups 4 × 5
 - Single-arm row 3 × 10/arm
 - Farmers carry 4 × 50 m heavy
+- **Heavy sled pull:** 5 × 20 m @ race weight +20 kg, 90 s rest
 - **Station work:** 4 × (500 m Ski @ race effort + 30 wall balls), 90 s rest
 
 ### Wed (aerobic)
@@ -104,7 +126,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 | Week | Tue — Run quality | Fri — Long run | Sat — Key session |
 |---|---|---|---|
 | 5 | 5 × 1.5 km @ threshold, 90 s rest | 13 km easy | **Short-run sim:** 8 × (500 m run @ RP + full station) |
-| 6 | 3 × 3 km @ threshold, 2 min rest | 14 km easy | **Back half:** 4 × 1 km @ RP + full stations 5–8 (Row 1000 · Farmers 200 m · Lunges 100 m · Wall balls 100) |
+| 6 | 3 × 3 km @ threshold, 2 min rest | 14 km easy | **Back half:** 4 × 1 km @ RP + full stations 5–8 (Row 1000 · Farmers 200 m · Lunges 100 m · Wall balls 100). Targets: lunges ≤ 5:10, final run ≤ 4:20, wall balls ≤ 6:00 |
 | 7 | 8 × 1 km @ RP −5 s/km, 60 s rest | 15 km easy | **Front half:** 4 × 1 km @ RP + full stations 1–4 (Ski 1000 · Push 50 m · Pull 50 m · BBJ 80 m) |
 | 8 *(deload)* | 5 × 1 km @ threshold | 10 km easy | Station technique EMOM 30 min (rotate all 8, easy) + 5 km tempo |
 
@@ -118,12 +140,13 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 - Back squat 4 × 3 @ 82–85%
 - Box jumps 4 × 5 (power)
 - Sandbag lunges 4 × 50 m @ race weight, minimal rest
-- **Finisher:** 3 rounds — 1 km @ RP + 50 m sled push + 50 m sled pull (race weight)
+- **Finisher:** 3 rounds — 50 m sled pull (race weight) + 50 m sandbag lunges + 1 km @ RP + 30 wall balls
 
 ### Strength B (Thu)
 - Deadlift 4 × 3 @ 80–85%
 - Weighted pull-ups 4 × 4
 - Push press 3 × 5
+- **Sled pull:** 3 × 50 m @ race weight, 2 min rest, time each. Target ≤ 3:05
 - **Station work:** 5 × 30 wall balls unbroken (60 s rest) · 3 × 200 m farmers at race weight, no drops
 
 ### Wed (aerobic)
@@ -131,8 +154,8 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 
 | Week | Tue — Run quality | Fri — Long run | Sat — Key session |
 |---|---|---|---|
-| 9 | 4 × 2 km @ threshold, 90 s rest | 16 km easy | **Full HYROX simulation** @ ~85–90% effort. Time every run and station — this is your mid-plan benchmark |
-| 10 | 10 × 1 km @ RP, 45 s rest | 14 km, last 3 km @ RP | **Overload:** 8 × (1 km @ RP + half station at heavier load / +25% reps) |
+| 9 | 4 × 2 km @ threshold, 90 s rest | 16 km easy | **Full HYROX simulation** @ ~85–90% effort. Time every run, station **and transition**. This is your mid-plan benchmark against Melbourne |
+| 10 | 10 × 1 km @ RP, 45 s rest | 14 km, last 3 km @ RP | **Back-end overload:** 1 km @ RP + 1000 m Row + 1 km @ RP + 100 m lunges + 1 km @ RP + 100 wall balls; rest 8 min, then repeat from the lunges (lunges + 1 km + 60 wall balls). Hold the last runs ≤ 4:15 |
 | 11 | 2 × 4 km @ tempo, 3 min rest | 16 km easy | **Full sim — dress rehearsal #1** @ race effort. Race kit, race-day breakfast, pacing plan |
 | 12 *(deload)* | 5 × 1 km @ RP | 10 km easy | 3 × (2 km @ RP + 2 stations), relaxed |
 
@@ -144,11 +167,11 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 
 - **Mon:** Squat 3 × 3 @ 85% · lunges 3 × 50 m · finisher 3 × (800 m @ RP + 30 wall balls)
 - **Wed:** 45 min Z2 + strides
-- **Thu:** Deadlift 3 × 3 @ 85% · pull-ups 3 × 5 · Ski 4 × 500 m @ race pace · farmers 2 × 200 m
+- **Thu:** Deadlift 3 × 3 @ 85% · pull-ups 3 × 5 · Ski 4 × 500 m @ race pace · sled pull 2 × 50 m @ race weight · farmers 2 × 200 m
 
 | Week | Tue — Run quality | Fri — Long run | Sat — Key session |
 |---|---|---|---|
-| 13 | 5 × 2 km @ RP, 90 s rest | 14 km easy | **Full sim — dress rehearsal #2** at full race effort. Compare to Week 9; finalise pacing |
+| 13 | 5 × 2 km @ RP, 90 s rest | 14 km easy | **Full sim — dress rehearsal #2** at full race effort. Compare it with Week 9 and Melbourne (Roxzone, back end and sled pull); finalise pacing |
 | 14 | 8 × 1 km @ RP −5 s/km, 60 s rest | 12 km easy | 8 × (1 km @ RP + 50% station), crisp and fast — leave feeling good |
 
 ---
@@ -182,20 +205,21 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 
 ## 8. Race-day strategy
 
-- **Runs:** start Run 1 at RP +5 s/km. The first 1 km almost always goes out too fast — the goal is even splits on runs 1–8.
-- **Roxzone:** jog through it, don't walk. It's free time to win.
+- **Runs:** target ~4:00/km. Start Run 1 at RP +5 s/km. Your goal is the Melbourne runs 2–7 pattern, extended to run 8: **cap run 8 at 4:20**.
+- **Roxzone:** jog through it and don't walk. Leave each station the moment you finish. Melbourne cost 8:25 here; the target is ≤ 5:30.
 - **SkiErg / Row:** settle at a sustainable pace (~your benchmark 1000 m pace +4–6 s/500 m). Breathe, don't sprint.
-- **Sleds:** short, choppy steps for the push; hand-over-hand rhythm and use the legs for the pull. Don't stop mid-lane if you can help it.
+- **Sleds:** short, choppy steps for the push. For the pull, lean back, use long hand-over-hand pulls, drive with the legs, and keep the rope moving. Target ≤ 3:05 (Melbourne: 3:39).
 - **Burpee broad jumps:** steady rhythm beats fast bursts.
 - **Farmers:** aim for zero drops.
-- **Lunges:** small consistent steps, knees tap, keep moving.
-- **Wall balls:** pre-plan sets (e.g. 25-25-20-15-15) and short, fixed rests — don't wait until failure.
+- **Lunges:** small consistent steps, knees tap, keep moving. Target ≤ 5:00 (Melbourne: 5:17). Breathe and shake out your legs for the first 200 m of run 8, then build back to RP.
+- **Wall balls:** plan your sets for tired legs: 20-20-15-15-15-15, with **≤ 10 s fixed rests**. Don't wait until failure. Target ≤ 5:45 (Melbourne: 6:09 including the finish).
 
 ## 9. Fuel, recovery & adjustments
 
 - **Sleep:** 7.5–9 hrs; it's the biggest recovery lever on a 6-day week.
 - **Protein:** ~1.6–2.2 g/kg bodyweight/day; carbs scale with training (higher on Tue/Sat).
-- **Key sessions:** practise race-day fuelling in Weeks 11 and 13 (e.g. a gel ~20 min before the start and one around halfway if your race is >75 min).
+- **Key sessions:** practise race-day fuelling in Weeks 11 and 13. Your race is ~75–78 min, so take a gel ~20 min before the start and one around halfway (after the row) to protect the back end.
 - **Missed a session?** Prioritise in this order: **Sat > Tue > Mon > Thu > Fri > Wed**. Never cram two hard days together.
 - **Feeling run down / niggles:** swap Wed or Fri runs for SkiErg/Row/bike at the same effort; drop the Monday finisher before dropping the main lifts.
+- **Recovery check:** if your morning resting heart rate is up more than 5 bpm or you slept badly, turn that day into Z2 or rest. Recovery takes longer at 55–59, so never skip the deload weeks.
 - **Too easy?** Add 1–2 km to Fri and Wed, not more intervals. **Too hard?** Repeat the previous week before moving on.
