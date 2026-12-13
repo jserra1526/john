@@ -11,13 +11,13 @@
 | Finding | Melbourne | Next-race target | What changes in the plan |
 |---|---|---|---|
 | **Roxzone** (8 × 100 m) | 9:31, of which ~6:10 was stop-start at the stations | ≤ 8:00 (−1:30): faster station entry and exit, especially sleds and carries | Transitions practised and **timed in every Saturday session** (Roxzone rule below) |
-| **Late fade:** lunges → run 8 → wall balls | Lunges 5:17 · run 8 4:36 · wall balls 6:09 | Lunges ≤ 5:00 · run 8 ≤ 4:15 · wall balls ≤ 5:45 (≈ −1:00) | Monday finishers become lunges + wall balls all block; Thursday wall-ball volume progression; Week 6 and Week 10 Saturdays target the back end |
+| **Late fade:** lunges → run 8 → wall balls | Lunges 5:17 · run 8 ~5:29/km · wall balls 6:09 | Lunges ≤ 5:00 · run 8 ≤ 4:50/km · wall balls ≤ 5:45 (≈ −1:15) | Monday finishers become lunges + wall balls all block; Thursday wall-ball volume progression; Week 6 and Week 10 Saturdays target the back end |
 | **Sled pull** | 3:39 | ≤ 3:05 (−0:35) | Sled-pull technique and heavy pulls every Thursday |
-| **Runs 2–7** | 3:59–4:12 | Hold ~4:00/km | No change: even pacing was your strength. Race pace stays ~4:00/km |
+| **Runs 1–7** | 4:45–5:00/km (840 m laps; run 1 1240 m) | ~4:40/km | Pacing was even, so keep the approach and lift the pace ~10 s/km. Race pace is set from Melbourne |
 
-Those three, plus runs held at ~4:00/km (Melbourne runs 2–7 averaged 4:05), add up to about 3½ minutes, or ~1:14:30. Getting to 1:14 needs ~3:55/km running.
+Those three, plus runs at ~4:40/km instead of ~4:52/km, add up to about 4½ minutes, or ~1:13:45. That gives sub-1:15 some margin and makes 1:14 realistic.
 
-*Standardised:* every run is counted as 1 km and every Roxzone as 100 m. Run 8's 5:42 included the Roxzone into wall balls, so run 8 itself was ~4:36. Full table in `race-log.md`.
+*Distances:* Melbourne laps were measured at 1240 m for run 1 and 840 m for runs 2–8, with 100 m of Roxzone per station. Run 8's 5:42 included the Roxzone into wall balls, so run 8 itself was ~4:36 (~5:29/km). Full table in `race-log.md`.
 
 **Roxzone rule (every Saturday session from Week 2):** run a marked 100 m into every station and out of it, and time it from the end of the run to the start of the station plus from the end of the station to the start of the next run. Target **≤ 1:00 per station** (Melbourne average 1:11). Rehearse the stop-start as well: step straight onto the erg with the strap pre-set, grab the sled handles or rope and go, pick up the farmers bells and sandbag without settling first, and start running the moment you put them down. Sleds and carries had the most to gain in Melbourne (~1:20–1:30 each).
 
@@ -34,7 +34,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 | **Easy / Z2** | 5k pace + 75–90 s/km | Conversational, nasal-breathing possible |
 | **Tempo** | 5k pace + 25–35 s/km | Comfortably hard, ~1 hr race effort |
 | **Threshold** | 5k pace + 12–20 s/km | Hard but controlled, 3–4 word answers |
-| **Race pace (RP)** | Your target 1 km split in HYROX. **Start from ~4:00/km** (your Melbourne runs 2–7 averaged 4:05), then sanity-check it against the 5k TT (usually 5k pace + 20–40 s/km) | What you'll hold between stations |
+| **Race pace (RP)** | Your target 1 km split in HYROX. **Start from ~4:45/km** (your Melbourne runs 1–7 averaged ~4:52/km), aim for **4:40/km** by race day, and sanity-check it against the 5k TT (usually 5k pace + 20–40 s/km) | What you'll hold between stations |
 | **VO2** | 5k pace or slightly faster | Very hard, short reps only |
 
 **Week 1 station benchmarks** (Saturday, fresh, full rest between): 1000 m SkiErg · 1000 m Row · 100 wall balls for time · 50 m sled push + 50 m sled pull at race weight (time each) · 100 m sandbag lunges for time. Re-test in Week 9 (inside the full sim) and Week 13.
@@ -128,7 +128,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 | Week | Tue — Run quality | Fri — Long run | Sat — Key session |
 |---|---|---|---|
 | 5 | 5 × 1.5 km @ threshold, 90 s rest | 13 km easy | **Short-run sim:** 8 × (500 m run @ RP + full station) |
-| 6 | 3 × 3 km @ threshold, 2 min rest | 14 km easy | **Back half:** 4 × 1 km @ RP + full stations 5–8 (Row 1000 · Farmers 200 m · Lunges 100 m · Wall balls 100). Targets: lunges ≤ 5:10, final run ≤ 4:20, wall balls ≤ 6:00 |
+| 6 | 3 × 3 km @ threshold, 2 min rest | 14 km easy | **Back half:** 4 × 1 km @ RP + full stations 5–8 (Row 1000 · Farmers 200 m · Lunges 100 m · Wall balls 100). Targets: lunges ≤ 5:10, final 1 km ≤ 4:55, wall balls ≤ 6:00 |
 | 7 | 8 × 1 km @ RP −5 s/km, 60 s rest | 15 km easy | **Front half:** 4 × 1 km @ RP + full stations 1–4 (Ski 1000 · Push 50 m · Pull 50 m · BBJ 80 m) |
 | 8 *(deload)* | 5 × 1 km @ threshold | 10 km easy | Station technique EMOM 30 min (rotate all 8, easy) + 5 km tempo |
 
@@ -157,7 +157,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 | Week | Tue — Run quality | Fri — Long run | Sat — Key session |
 |---|---|---|---|
 | 9 | 4 × 2 km @ threshold, 90 s rest | 16 km easy | **Full HYROX simulation** @ ~85–90% effort. Time every run, station **and transition**. This is your mid-plan benchmark against Melbourne |
-| 10 | 10 × 1 km @ RP, 45 s rest | 14 km, last 3 km @ RP | **Back-end overload:** 1 km @ RP + 1000 m Row + 1 km @ RP + 100 m lunges + 1 km @ RP + 100 wall balls; rest 8 min, then repeat from the lunges (lunges + 1 km + 60 wall balls). Hold the last runs ≤ 4:15 |
+| 10 | 10 × 1 km @ RP, 45 s rest | 14 km, last 3 km @ RP | **Back-end overload:** 1 km @ RP + 1000 m Row + 1 km @ RP + 100 m lunges + 1 km @ RP + 100 wall balls; rest 8 min, then repeat from the lunges (lunges + 1 km + 60 wall balls). Hold the last runs ≤ 4:50/km |
 | 11 | 2 × 4 km @ tempo, 3 min rest | 16 km easy | **Full sim — dress rehearsal #1** @ race effort. Race kit, race-day breakfast, pacing plan |
 | 12 *(deload)* | 5 × 1 km @ RP | 10 km easy | 3 × (2 km @ RP + 2 stations), relaxed |
 
@@ -207,7 +207,7 @@ All running is prescribed off a **5k time trial** you run on Tuesday of Week 1.
 
 ## 8. Race-day strategy
 
-- **Runs:** target ~4:00/km. Start Run 1 at RP +5 s/km. Your goal is the Melbourne runs 2–7 pattern, extended to run 8: **cap run 8 at 4:15**.
+- **Runs:** target ~4:40/km. Start Run 1 at RP +5 s/km. Your goal is the Melbourne runs 1–7 pattern (even), extended to run 8: **keep run 8 at 4:50/km or faster** (about 4:05 for an 840 m lap).
 - **Roxzone:** keep it moving through the station entry and exit, not just the running. Melbourne was 9:31 for 8 × 100 m; the target is ≤ 8:00.
 - **SkiErg / Row:** settle at a sustainable pace (~your benchmark 1000 m pace +4–6 s/500 m). Breathe, don't sprint.
 - **Sleds:** short, choppy steps for the push. For the pull, lean back, use long hand-over-hand pulls, drive with the legs, and keep the rope moving. Target ≤ 3:05 (Melbourne: 3:39).
