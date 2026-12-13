@@ -12,8 +12,10 @@
 | **Rank — age group** | **5th** |
 | **Rank — men (division)** | 343 |
 | **Rank — overall (ROXFIT)** | 882 |
+| **Avg heart rate** | 166 bpm (watch, ROXFIT) |
+| **Calories** | 1,410 (watch, ROXFIT) |
 
-Sources: official HYROX results (race replay, Season 26/27), ROXFIT race result.
+Sources: official HYROX results (race replay, Season 26/27), ROXFIT race result, ROXFIT completed workout (watch recording, 1:19:23 including time before the gun and after the finish).
 
 ### Splits
 
