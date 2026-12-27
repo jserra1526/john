@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hyrox exercise guide</title>
+<meta name="claude:search" content="Animated 3D guide to every exercise in a 15-week HYROX training plan: warm-ups, stretches, cardio, race stations and lifts. Pick an exercise or a training day, then rotate, slow down and step through each movement. A mannequin on a bright blue stage shows the working muscles in coral. Also: exercise library, form guide, workout viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1038);--ink:light-dark(#12163f,#eef0ff);--soft:light-dark(#4d5380,#b4baea);--tint:light-dark(#eceefe,#1a2060);--line:light-dark(#d3d7f6,#2e3684);--blue:#2a3bd0;--link:light-dark(#2a3bd0,#a9b3ff);--hot:#ff5340}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#stage{background:var(--blue);color:#fff;position:relative}
+#wrap{display:grid;max-width:1400px;margin:auto}
+#view{position:relative;height:min(58vh,520px);height:min(58svh,520px);min-height:330px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+#gl:active{cursor:grabbing}
+#cap{position:absolute;left:16px;right:16px;bottom:8px;text-align:center;font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;pointer-events:none;min-height:24px}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+#ctl{padding:8px 16px 14px;display:grid;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b{min-height:44px;min-width:44px;border:0;border-radius:10px;padding:0 13px;background:#4454e4;color:#fff;font-weight:600}
+.b[aria-pressed=true]{background:#fff;color:#1c2aa8}
+#play{background:var(--hot);color:#1b0803;min-width:84px}
+#views{flex-wrap:nowrap;gap:6px}#views .b{flex:1;padding:0 4px;white-space:nowrap}
+#seek{flex:1;min-width:120px;height:44px;margin:0;accent-color:#fff}
+#info{padding:20px 16px 26px;background:#1c2aa8}
+#info h1{font-size:clamp(32px,6vw,46px)}
+#dose{font-weight:600;font-size:18px;margin:8px 0 0}#note{margin:4px 0 0;color:#dfe3ff}
+#mus{margin:8px 0 0;color:#dfe3ff}#mus b{color:#ffb3a8;font-weight:600}
+#cues{margin:14px 0;padding-left:1.25em}#cues li{margin:7px 0;padding-left:4px}
+#no{margin:0;padding:12px 14px;border-radius:10px;background:#101a7c}
+#info .row{margin-top:16px;flex-wrap:nowrap}#info .row .b{flex:1}
+main{max-width:1400px;margin:auto;padding:20px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+.seg{display:flex;gap:6px;background:var(--tint);border-radius:14px;padding:5px;max-width:440px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+#q,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;font-size:17px}
+#lib>input{max-width:440px;margin-top:14px}
+#lib h2,#ses h2{font-size:27px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--tint);text-align:left;font-weight:600;line-height:1.2;display:flex;flex-direction:column}
+.card canvas{width:100%;aspect-ratio:1;background:var(--blue);display:block}
+.card span{padding:10px 12px 13px}
+.card[aria-current=true]{outline:3px solid var(--hot)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:640px}
+.pick label{font-weight:600;font-size:15px}
+#ses h3{font-size:21px;margin:26px 0 4px}
+.rest{color:var(--soft);margin:2px 0 8px}
+.it{display:grid;gap:4px;padding:13px 0;border-top:1px solid var(--line)}
+.it p{margin:0;color:var(--soft)}.it strong{font-weight:600}.it .d{color:var(--ink);font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.go button{display:flex;align-items:center;gap:10px;min-height:56px;border:0;border-radius:12px;background:var(--tint);padding:0 14px 0 0;overflow:hidden;font-weight:600;text-align:left}
+.go canvas{width:56px;height:56px;background:var(--blue);flex:none}
+.go button[aria-current=true]{outline:3px solid var(--hot)}
+footer{color:var(--soft);font-size:15px;margin-top:36px;max-width:68ch}
+@media(min-width:900px){#wrap{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);grid-template-rows:1fr auto}#view{height:min(66vh,620px)}#info{grid-column:2;grid-row:1/3;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}#ctl{padding:8px 24px 20px}main{padding-inline:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.it{grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:24px;align-items:center}.it .go{grid-column:2;grid-row:1/4;margin:0;justify-content:flex-end;max-width:520px}}
+</style></head><body>
+<section id="stage" aria-label="3D exercise viewer"><div id="wrap">
+<div id="view"><canvas id="gl" tabindex="0" role="img" aria-label="Animated 3D figure"></canvas><div id="wait">Loading the 3D figure…</div><div id="cap"></div></div>
+<div id="ctl">
+<div class="row"><button class="b" id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Move through the exercise"><button class="b" id="slow" aria-pressed="false">Slow</button></div>
+<div class="row" id="views"><button class="b" data-v="auto" aria-label="Best view">Best</button><button class="b" data-v="0">Front</button><button class="b" data-v="90">Side</button><button class="b" data-v="180">Back</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button></div>
+</div>
+<div id="info"><h1 id="name"></h1><p id="dose" hidden></p><p id="note" hidden></p><p id="mus"></p><ol id="cues"></ol><p id="no"></p>
+<div class="row"><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button></div></div>
+</div></section>
+<main>
+<div class="seg"><button id="tl" aria-pressed="true">All exercises</button><button id="ts" aria-pressed="false">By training day</button></div>
+<section id="lib"><input id="q" type="search" placeholder="Search, such as lunge or stretch" aria-label="Search exercises" autocomplete="off"><div id="list"></div></section>
+<section id="ses" hidden><div class="pick"><label>Week<select id="wk"></select></label><label>Day<select id="dy"></select></label></div><div id="day"></div></section>
+<footer>These animations show the general shape of each movement, not a perfect copy of your own technique. Stop if something hurts, and ask your coach or physio about any lift or stretch that bothers you.</footer>
+</main>
+<script src="three.min.js"></script><script src="rig.js"></script><script src="moves.js"></script>
+<script>
+{const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ML={quads:'front thighs',hams:'hamstrings',glutes:'glutes',calves:'calves',adductors:'inner thighs',hipflex:'hip flexors',abs:'abs',lowback:'lower back',back:'upper back',chest:'chest',delts:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'grip'};
+const by=Object.fromEntries(MOVES.map(m=>[m.id,m]));
+let cur=null,ph=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,queue=MOVES.map(m=>({id:m.id})),qi=0,plan=null,tab='lib';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// ---------- 3D ----------
+let R=null,scene,cam,sun,floor,lines,az=1,elv=.2,zoom=1,fit=null,shown=null,seen=true,want=true;const cv=$('gl'),thumbs=[],done={};
+const T=window.THREE;
+try{R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'})}catch(e){$('wait').textContent='This browser can’t show 3D graphics. The written steps still work.'}
+if(R){R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.autoClear=false;
+ scene=new T.Scene();scene.background=new T.Color(Rig.C.stage);scene.fog=new T.Fog(Rig.C.stage,9,17);cam=new T.PerspectiveCamera(32,1,.1,60);
+ scene.add(new T.HemisphereLight(0xffffff,0x5563e0,.78));sun=new T.DirectionalLight(0xfff4e6,.95);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:2.8,bottom:-2.4,near:.5,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
+ floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:Rig.C.stage}));floor.rotation.x=-Math.PI/2;floor.position.y=-.012;scene.add(floor);
+ const sh=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({color:0x070b45,opacity:.42}));sh.rotation.x=-Math.PI/2;sh.position.y=-.006;sh.receiveShadow=true;scene.add(sh);
+ lines=new T.Group();scene.add(lines,Rig.fig)}
+const setLines=st=>{while(lines.children.length)lines.children[0].geometry.dispose(),lines.remove(lines.children[0]);const p=[];for(let i=-24;i<=24;i++)p.push(-9,0,i*st,9,0,i*st);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const l=new T.LineSegments(g,new T.LineBasicMaterial({color:Rig.C.line}));l.position.y=-.009;lines.add(l)};
+const measure=x=>{if(x.P)return x.P;const P=Rig.points(x),b=new T.Box3().setFromPoints(P),c=b.getCenter(new T.Vector3());return x.P={P,c}};
+const swap=x=>{if(shown===x)return;if(shown)scene.remove(Rig.gear(shown).g);scene.add(Rig.gear(x).g);shown=x;Rig.paint(x.m);const a=x.adv||0;setLines(a?a/Math.max(1,Math.round(a/.7)):.7)};
+const place=(x,p,A,E,asp,pad,z=1)=>{const{P,c}=measure(x),d=new T.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)),r=new T.Vector3(Math.cos(A),0,-Math.sin(A)),u=new T.Vector3().crossVectors(d,r);
+ const tv=Math.tan(cam.fov*Math.PI/360),th=tv*asp;let D=1.5;for(const q of P){const v=q.clone().sub(c),f=v.dot(d);D=Math.max(D,f+Math.abs(v.dot(r))*pad/th+.1/th,f+Math.abs(v.dot(u))*pad/tv+.1/tv)}
+ const t=c.clone();t.z+=(x.adv||0)*p;cam.aspect=asp;cam.position.copy(t).addScaledVector(d,D*z);if(cam.position.y<.12)cam.position.y=.12;cam.lookAt(t);cam.updateProjectionMatrix();scene.fog.near=D*z+4;scene.fog.far=D*z+12;
+ sun.target.position.set(0,.6,t.z);sun.position.set(2.4,5.2,t.z+2.6);lines.position.z=0;return D};
+let W=0,Hh=0;const size=()=>{const r=$('view').getBoundingClientRect();if(!r.width||(Math.round(r.width)===W&&Math.round(r.height)===Hh))return;W=Math.round(r.width);Hh=Math.round(r.height);R.setSize(W,Hh,false);want=true};
+const draw=()=>{swap(cur);measure(cur);const s=Rig.set(cur,ph);place(cur,cur.cut&&cur.adv?0:ph,az,elv,W/Hh,1.06,zoom);R.setViewport(0,0,W,Hh);R.setScissorTest(false);R.clear();R.render(scene,cam);if($('cap').textContent!==s.t)$('cap').textContent=s.t;if(document.activeElement!==$('seek')||play)$('seek').value=Math.round(ph*1000)};
+const best=x=>{const d=((x.v%360)+360)%360;return d*Math.PI/180};
+const thumb=(x)=>{if(done[x.id])return done[x.id];const px=Math.min(200,W,Hh),pr=R.getPixelRatio();swap(x);measure(x);const p=x.th??.42;Rig.set(x,p);place(x,x.cut&&x.adv?0:p,best(x),.2,1,1.04);R.setViewport(0,0,px,px);R.setScissor(0,0,px,px);R.setScissorTest(true);R.clear();R.render(scene,cam);const c=document.createElement('canvas'),n=Math.floor(px*pr);c.width=c.height=Math.min(320,n);c.getContext('2d').drawImage(cv,0,cv.height-n,n,n,0,0,c.width,c.height);return done[x.id]=c};
+const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);thumbs.push(e.target)}}),{rootMargin:'300px'}):null;
+const ticket=id=>{const c=el('canvas');c.width=c.height=2;c.dataset.id=id;c.setAttribute('aria-hidden','true');if(R)io?io.observe(c):thumbs.push(c);return c};
+let last=0;const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.06,(t-last)/1000||0);last=t;if(!cur)return;size();if(!W)return;
+ if(play&&seen){ph=(ph+dt*(slow?.4:1)/Rig.build(cur).T)%1;want=true}
+ let c;while((c=thumbs.shift())&&!c.isConnected);if(c){const s=thumb(by[c.dataset.id]);c.width=s.width;c.height=s.height;c.getContext('2d').drawImage(s,0,0);want=true}
+ if(want){want=false;draw()}};
+if(R){new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe($('view'));
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('wait').textContent='The 3D view was paused by your device. Reload the page to restart it.';$('wait').hidden=false;$('wait').style.display=''});
+ // one finger or mouse turns the figure, two fingers zoom
+ const pt=new Map();let gap=0;const G=()=>{const[a,b]=[...pt.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ cv.addEventListener('pointerdown',e=>{pt.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}if(pt.size===2)gap=G()});
+ cv.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;if(pt.size===1){az-=dx*.009;elv=Math.max(-.05,Math.min(1.35,elv+dy*.006));mark(null)}else if(pt.size===2){const g=G();if(gap)setZoom(zoom*gap/g);gap=g}want=true});
+ for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{pt.delete(e.pointerId);gap=0});
+ cv.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+ cv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZoom(zoom*Math.exp(e.deltaY*.01))}},{passive:false});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.2,ArrowRight:.2}[e.key];if(k){az+=k;want=true;mark(null);e.preventDefault()}if(e.key===' '){e.preventDefault();$('play').click()}})}
+const setZoom=z=>{zoom=Math.max(.45,Math.min(1.6,z));want=true};
+const mark=v=>document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const view=v=>{az=v==='auto'?best(cur):v*Math.PI/180;elv=.2;zoom=1;mark(v);want=true};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+$('zi').onclick=()=>setZoom(zoom*.84);$('zo').onclick=()=>setZoom(zoom/.84);
+
+// ---------- selecting ----------
+const setPlay=p=>{play=p;$('play').textContent=p?'Pause':'Play'};setPlay(play);
+$('play').onclick=()=>setPlay(!play);$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow)};
+$('seek').oninput=e=>{setPlay(false);ph=Math.min(.999,e.target.value/1000);want=true};
+const show=(i,scroll)=>{qi=(i+queue.length)%queue.length;const q=queue[qi],x=by[q.id];if(cur!==x){cur=x;ph=0}view('auto');
+ $('name').textContent=x.n;$('dose').hidden=!q.dose;$('dose').textContent=q.dose||'';$('note').hidden=!q.note;$('note').textContent=q.note||'';
+ const m=$('mus');m.textContent=x.c==='Stretches'?'Stretches ':'Works ';m.append(el('b','',x.m.map(k=>ML[k]).join(', ')));
+ $('cues').replaceChildren(...x.cues.map(c=>el('li','',c)));$('no').textContent='Avoid: '+x.no.charAt(0).toLowerCase()+x.no.slice(1);cv.setAttribute('aria-label','Animated 3D figure showing '+x.n);
+ mark2();if(tab==='lib')try{history.replaceState(null,'','#'+x.id)}catch(e){}
+ if(scroll)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const mark2=()=>document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-current',tab===b.dataset.tab&&(tab==='lib'?b.dataset.q===cur.id:+b.dataset.q===qi)));
+$('prev').onclick=()=>show(qi-1);$('next').onclick=()=>show(qi+1);
+const libQ=()=>MOVES.map(m=>({id:m.id}));
+const listing=()=>{const f=$('q').value.trim().toLowerCase(),L=$('list');L.replaceChildren();const g={};MOVES.forEach((m,i)=>{if(!f||(m.n+' '+m.c+' '+m.m.map(k=>ML[k]).join(' ')).toLowerCase().includes(f))(g[m.c]=g[m.c]||[]).push(i)});
+ for(const c in g){const w=el('div','grid');for(const i of g[c]){const b=el('button','card');b.dataset.q=MOVES[i].id;b.dataset.tab='lib';b.append(ticket(MOVES[i].id),el('span','',MOVES[i].n));b.onclick=()=>{queue=libQ();show(i,true)};w.append(b)}L.append(el('h2','',c),w)}
+ if(!L.children.length)L.append(el('p','','No exercise matches that. Try a body part, such as “calves”.'));if(cur)mark2()};
+$('q').oninput=listing;
+
+// ---------- training days: Week 1 Monday is 21 December 2026, so Thursday of Week 15 is race day, 1 April 2027 ----------
+const START=new Date(2026,11,21),WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const dateOf=d=>new Date(2026,11,21+(d.w-1)*7+WD.indexOf(d.wd)),fmt=d=>dateOf(d).toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+const days=()=>plan.filter(d=>d.w===+$('wk').value);
+const fillDays=k=>{$('dy').replaceChildren(...days().map((d,i)=>{const o=el('option','',d.wd+' '+fmt(d));o.value=i;return o}));$('dy').value=Math.min(k||0,days().length-1)};
+const dayView=()=>{const d=days()[+$('dy').value],D=$('day');store.set('hx-day',$('wk').value+'-'+$('dy').value);const q=[];D.replaceChildren(el('h2','',d.name.toLowerCase().replace(/^./,s=>s.toUpperCase()).replace(/\b(am|pm|hyrox|brisbane)\b/gi,s=>/bris/i.test(s)?'Brisbane':s.toUpperCase())+', '+d.dur));
+ for(const[h,rest,rounds,rows]of d.s){D.append(el('h3','',h.replace(/^((?:AM |PM )?)\d+\. /,'$1')));const t=[rounds&&!/round/i.test(h)?rounds+' rounds.':'',rest].filter(Boolean).join(' ');if(t)D.append(el('p','rest',t));
+  for(const[n,dose,note,ids]of rows){const r=el('div','it');r.append(el('strong','',n));if(dose)r.append(el('p','d',dose));if(note)r.append(el('p','',note));if(ids.length){const g=el('div','go');for(const id of ids){const i=q.length;q.push({id,dose:(n.toLowerCase()===by[id].n.toLowerCase()?'':n+': ')+dose,note});const b=el('button');b.dataset.q=i;b.dataset.tab='ses';b.append(ticket(id),el('span','',by[id].n));b.onclick=()=>show(i,true);g.append(b)}r.append(g)}D.append(r)}}
+ return q};
+const openDay=()=>{const q=dayView();if(q.length){queue=q;show(0)}};
+const setTab=async t=>{tab=t;$('tl').setAttribute('aria-pressed',t==='lib');$('ts').setAttribute('aria-pressed',t==='ses');$('lib').hidden=t!=='lib';$('ses').hidden=t!=='ses';
+ if(t==='lib'){queue=libQ();show(MOVES.indexOf(cur));return}
+ if(!plan){$('day').textContent='Loading your plan…';try{const r=await fetch('plan.json');if(!r.ok)throw 0;plan=await r.json()}catch(e){$('day').textContent='Your plan didn’t load. Check your connection, then tap “By training day” again.';return}
+  const wk=[...new Map(plan.map(d=>[d.w,d.title]))];$('wk').replaceChildren(...wk.map(([w,t])=>{const o=el('option','',t);o.value=w;return o}));
+  const n=new Date(),k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-START)/864e5),s=plan.find(d=>dateOf(d).toDateString()===n.toDateString());
+  if(s){$('wk').value=s.w;fillDays(days().indexOf(s))}else{const m=(store.get('hx-day')||'1-0').split('-');$('wk').value=k<0?1:m[0];fillDays(k<0?0:+m[1])}}
+ if(tab==='ses')openDay()};
+$('tl').onclick=()=>setTab('lib');$('ts').onclick=()=>setTab('ses');$('wk').onchange=()=>{fillDays(0);openDay()};$('dy').onchange=openDay;
+const fromHash=()=>{const i=MOVES.findIndex(m=>m.id===location.hash.slice(1));return i};
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&MOVES[i]!==cur){if(tab!=='lib')setTab('lib');show(i)}});
+const h0=fromHash();show(h0>=0?h0:MOVES.findIndex(m=>m.id==='wall-ball'));listing();
+if(R){$('wait').style.display='none';requestAnimationFrame(loop)}
+window.__dbg={by,thumb,step(id,p,a){cur=by[id];ph=p;view('auto');if(a!=null)az=a*Math.PI/180;play=false;size();draw()}}}
+</script></body></html>
