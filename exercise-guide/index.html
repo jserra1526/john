@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hyrox exercise guide</title>
-<meta name="claude:search" content="Animated 3D guide to every exercise in a 15-week HYROX training plan: warm-ups, stretches, cardio, race stations and lifts. Pick an exercise or a training day, then rotate, slow down and step through each movement. A mannequin on a bright blue stage shows the working muscles in coral. Also: exercise library, form guide, workout viewer.">
+<meta name="claude:search" content="Animated 3D guide to every exercise in a 15-week HYROX training plan: warm-ups, stretches, cardio, race stations and lifts. Pick an exercise or a training day, then rotate, slow down and step through each movement. A lifelike human figure on a bright blue stage shows the working muscles in coral. Also: exercise library, form guide, workout viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -75,7 +75,7 @@ footer{color:var(--soft);font-size:15px;margin-top:36px;max-width:68ch}
 <section id="ses" hidden><div class="pick"><label>Week<select id="wk"></select></label><label>Day<select id="dy"></select></label></div><div id="day"></div></section>
 <footer>These animations show the general shape of each movement, not a perfect copy of your own technique. Stop if something hurts, and ask your coach or physio about any lift or stretch that bothers you.</footer>
 </main>
-<script src="three.min.js"></script><script src="rig.js"></script><script src="moves.js"></script>
+<script src="three.min.js"></script><script src="human.js"></script><script src="rig.js"></script><script src="moves.js"></script>
 <script>
 {const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ML={quads:'front thighs',hams:'hamstrings',glutes:'glutes',calves:'calves',adductors:'inner thighs',hipflex:'hip flexors',abs:'abs',lowback:'lower back',back:'upper back',chest:'chest',delts:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'grip'};
@@ -89,13 +89,13 @@ const T=window.THREE;
 try{R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'})}catch(e){$('wait').textContent='This browser can’t show 3D graphics. The written steps still work.'}
 if(R){R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.autoClear=false;
  scene=new T.Scene();scene.background=new T.Color(Rig.C.stage);scene.fog=new T.Fog(Rig.C.stage,9,17);cam=new T.PerspectiveCamera(32,1,.1,60);
- scene.add(new T.HemisphereLight(0xffffff,0x5563e0,.78));sun=new T.DirectionalLight(0xfff4e6,.95);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:2.8,bottom:-2.4,near:.5,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
+ scene.add(new T.HemisphereLight(0xffffff,0x8088c0,.72));sun=new T.DirectionalLight(0xfff4e6,.95);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:2.8,bottom:-2.4,near:.5,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
  floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:Rig.C.stage}));floor.rotation.x=-Math.PI/2;floor.position.y=-.012;scene.add(floor);
  const sh=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({color:0x070b45,opacity:.42}));sh.rotation.x=-Math.PI/2;sh.position.y=-.006;sh.receiveShadow=true;scene.add(sh);
  lines=new T.Group();scene.add(lines,Rig.fig)}
 const setLines=st=>{while(lines.children.length)lines.children[0].geometry.dispose(),lines.remove(lines.children[0]);const p=[];for(let i=-24;i<=24;i++)p.push(-9,0,i*st,9,0,i*st);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const l=new T.LineSegments(g,new T.LineBasicMaterial({color:Rig.C.line}));l.position.y=-.009;lines.add(l)};
 const measure=x=>{if(x.P)return x.P;const P=Rig.points(x),b=new T.Box3().setFromPoints(P),c=b.getCenter(new T.Vector3());return x.P={P,c}};
-const swap=x=>{if(shown===x)return;if(shown)scene.remove(Rig.gear(shown).g);scene.add(Rig.gear(x).g);shown=x;Rig.paint(x.m);const a=x.adv||0;setLines(a?a/Math.max(1,Math.round(a/.7)):.7)};
+const swap=x=>{if(shown===x)return;if(shown)scene.remove(Rig.gear(shown).g);scene.add(Rig.gear(x).g);shown=x;Rig.paint(x);const a=x.adv||0;setLines(a?a/Math.max(1,Math.round(a/.7)):.7)};
 const place=(x,p,A,E,asp,pad,z=1)=>{const{P,c}=measure(x),d=new T.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)),r=new T.Vector3(Math.cos(A),0,-Math.sin(A)),u=new T.Vector3().crossVectors(d,r);
  const tv=Math.tan(cam.fov*Math.PI/360),th=tv*asp;let D=1.5;for(const q of P){const v=q.clone().sub(c),f=v.dot(d);D=Math.max(D,f+Math.abs(v.dot(r))*pad/th+.1/th,f+Math.abs(v.dot(u))*pad/tv+.1/tv)}
  const t=c.clone();t.z+=(x.adv||0)*p;cam.aspect=asp;cam.position.copy(t).addScaledVector(d,D*z);if(cam.position.y<.12)cam.position.y=.12;cam.lookAt(t);cam.updateProjectionMatrix();scene.fog.near=D*z+4;scene.fog.far=D*z+12;
@@ -165,6 +165,6 @@ $('tl').onclick=()=>setTab('lib');$('ts').onclick=()=>setTab('ses');$('wk').onch
 const fromHash=()=>{const i=MOVES.findIndex(m=>m.id===location.hash.slice(1));return i};
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&MOVES[i]!==cur){if(tab!=='lib')setTab('lib');show(i)}});
 const h0=fromHash();show(h0>=0?h0:MOVES.findIndex(m=>m.id==='wall-ball'));listing();
-if(R){$('wait').style.display='none';requestAnimationFrame(loop)}
-window.__dbg={by,thumb,step(id,p,a){cur=by[id];ph=p;view('auto');if(a!=null)az=a*Math.PI/180;play=false;size();draw()}}}
+if(R)Rig.ready.then(()=>{$('wait').style.display='none';requestAnimationFrame(loop)})
+window.__dbg={ready:Rig.ready,by,thumb,step(id,p,a){cur=by[id];ph=p;view('auto');if(a!=null)az=a*Math.PI/180;play=false;size();draw()}}}
 </script></body></html>
