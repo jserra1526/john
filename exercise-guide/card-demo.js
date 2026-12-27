@@ -1,5 +1,5 @@
 // "Show me" viewer for the gym card: a full-screen 3D demo that opens over the day list or a running workout.
-// The 3D files load only when the first demo opens.
+// The 3D files load quietly in the background once the card is showing, so a demo still opens if the signal drops later.
 const Demo_=window.Demo_=(()=>{
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const css=el('style');css.textContent=`
@@ -33,9 +33,11 @@ const mark=v=>VS.forEach(b=>b.setAttribute('aria-pressed',b.v===v));
 const view=v=>{az=(v==null?cur.v:v)*Math.PI/180;elv=.2;mark(v);want=true};
 const script=s=>new Promise((ok,no)=>{const e=el('script');e.src=s;e.onload=ok;e.onerror=()=>{e.remove();no(Error(s))};document.head.append(e)});
 const STAGE=0xc4c8cf;
-const load=()=>ready||(ready=(async()=>{const have={three:()=>window.THREE,human:()=>typeof HUMAN!=='undefined',rig:()=>typeof Rig!=='undefined',moves:()=>typeof MOVES!=='undefined'};
- if(typeof MOCAP==='undefined')await script('mocap.js');if(!have.moves())await script('moves.js');by=Object.fromEntries(MOVES.map(m=>[m.id,m]));info();
- if(!have.three())await script('three.min.js');if(!have.human())await script('human.js');if(!have.rig())await script('rig.js');T=window.THREE;
+// each file loads once, whether the background or a tap asks first; a failed one can be asked for again
+const FILES=['mocap.js','moves.js','three.min.js','human.js','rig.js'],got={};
+const file=f=>got[f]||(got[f]=script(f).then(()=>{if(f==='moves.js'){by=Object.fromEntries(MOVES.map(m=>[m.id,m]));info()}},e=>{delete got[f];throw e}));
+const files=async pause=>{for(const f of FILES){if(pause&&!got[f])await pause();await file(f)}};
+const load=()=>ready||(ready=(async()=>{await files();T=window.THREE;
  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'})}catch(e){throw Error('gl')}
  R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
  scene=new T.Scene();scene.background=new T.Color(STAGE);scene.fog=new T.Fog(STAGE,9,17);cam=new T.PerspectiveCamera(32,1,.1,60);
@@ -66,7 +68,13 @@ const plain=s=>String(s||'').replace(/<[^>]+>/g,'').trim(),esc=s=>s.replace(/[&<
 const find=(n,i,j,r)=>{const m=typeof DEMOS!=='undefined'&&DEMOS[n+'.'+i+'.'+j];return m&&m[0]===plain(r[0])?m[1]:[]};
 const tag=(a,d,name)=>a.length?`<button type="button" class="rp" data-demo="${a.join()}" data-dose="${esc(plain(d))}" aria-label="Show me: ${esc(plain(name))}">Show me</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(b)open(b.dataset.demo.split(','),b.dataset.dose)});
+// ---------- load ahead ----------
+const idle=()=>new Promise(ok=>window.requestIdleCallback?requestIdleCallback(ok,{timeout:3000}):setTimeout(ok,250));
+let ahead='',tries=0;
+const early=()=>{if(ahead||navigator.onLine===false||document.hidden)return;ahead='on';files(idle).then(()=>{ahead='done'},()=>{ahead='';if(tries<4)setTimeout(early,4000*3**tries++)})};
+const begin=()=>setTimeout(early,1200);document.readyState==='complete'?begin():addEventListener('load',begin);
+addEventListener('online',()=>{tries=0;early()});document.addEventListener('visibilitychange',early);
 return{open,button:(n,i,j,r)=>tag(find(n,i,j,r),r[1],r[0]),
  // for a guided-workout step: its own row, or every exercise in a timed block
  step:(n,items,s)=>{if(!s||s.ii==null||!items[s.ii])return'';const rows=items[s.ii].rows;if(s.isRest)return'';const j=rows.findIndex(r=>plain(r[0])===plain(s.name));if(j>=0)return tag(find(n,s.ii,j,rows[j]),rows[j][1],s.name);return tag([...new Set(rows.flatMap((r,q)=>find(n,s.ii,q,r)))],s.dose,s.name)},
- _:()=>({cur:cur&&cur.id,ph,W,H})}})();
+ _:()=>({cur:cur&&cur.id,ph,W,H,ahead})}})();
