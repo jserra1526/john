@@ -10,7 +10,7 @@ const css=el('style');css.textContent=`
 #demo .dt button{min-height:48px;padding:0 18px;border:0;border-radius:4px;background:#ffe600;color:#0a0a0a;font-weight:700}
 #demo .dv{position:relative;height:50vh;height:50svh;min-height:280px;background:#c4c8cf}
 #demo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
-#demo .dc{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;color:#0a0a0a;font-weight:700;font-size:19px;line-height:1.15;pointer-events:none}
+#demo .dc{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;color:#0a0a0a;font-weight:700;font-size:19px;line-height:1.15;pointer-events:none;text-shadow:0 0 3px #c4c8cf,0 0 3px #c4c8cf,0 0 5px #c4c8cf,0 0 8px #c4c8cf,0 0 8px #c4c8cf}
 #demo .dw{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#0a0a0a;font-weight:600}
 #demo .dr{display:flex;gap:8px;max-width:720px;margin:auto;padding:10px 16px 0}
 #demo .dr button{flex:1;min-height:48px;border:1px solid var(--mute);border-radius:4px;background:var(--card);font-weight:600;padding:0 4px}
