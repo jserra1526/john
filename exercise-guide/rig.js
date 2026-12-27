@@ -42,22 +42,33 @@ const pose=o=>{o={...o};const b={...base};for(const k of['f','k','h','e','t','a'
 const flip=(q,dz)=>{const o={...q};for(const k of['f','k','h','e','t','a','y','d']){const l=q[k+'l'],r=q[k+'r'];o[k+'l']=Array.isArray(r)?mir(r):r;o[k+'r']=Array.isArray(l)?mir(l):l}
  o.p=mir(q.p);for(const k of['r','s','n'])o[k]=[q[k][0],-q[k][1],-q[k][2]];if(q.b)o.b=mir(q.b);return shift(o,dz)};
 const shift=(q,dz)=>{if(!dz)return q;const o={...q};for(const k of['p','fl','fr','b',...(q.hs==='c'?[]:['hl','hr'])])if(o[k])o[k]=[o[k][0],o[k][1],o[k][2]+dz];return o};
-const mix=(a,b,t)=>{const o={hs:a.hs};for(const k in a)if(k!=='hs'){const x=a[k],y=b[k]??x;o[k]=Array.isArray(x)?x.map((v,i)=>v+(y[i]-v)*t):typeof x==='number'?x+(y-x)*t:x}return o};
 const cat=(a,b,c,d,t)=>{const f=(p,q,r,s)=>.5*(2*q+(r-p)*t+(2*p-5*q+4*r-s)*t*t+(3*q-p-3*r+s)*t*t*t),o={hs:b.hs};for(const k in b)if(k!=='hs'){const x=b[k];o[k]=Array.isArray(x)?x.map((v,i)=>f(a[k][i],v,c[k][i],d[k][i])):typeof x==='number'?f(a[k],x,c[k],d[k]):x}return o};
-const E={s:t=>t*t*(3-2*t),l:t=>t,o:t=>1-(1-t)*(1-t),i:t=>t*t};
 const q3=(e)=>new T.Quaternion().setFromEuler(new T.Euler(e[0]*D,e[1]*D,e[2]*D,'YXZ'));
 const spine=q=>{const pq=q3(q.r),h=q3(q.s.map(v=>v/2)),p=V(q.p);const wq=pq.clone().multiply(h),w=p.clone().add(V([0,.1,0]).applyQuaternion(pq));const cq=wq.clone().multiply(h),c=w.clone().add(V([0,.16,0]).applyQuaternion(wq));return{p,pq,w,wq,c,cq}};
-const build=x=>{if(x.K)return x;let ks=x.keys.map(k=>({d:k[0],q:pose(k[1]),t:k[2]||'',e:k[3]||'s'}));
+// A hand or foot travelling past its own shoulder or hip swings round in front of the body, not straight through it.
+const arcs=x=>{const n=x.K.length;x.K.forEach((k,i)=>{if(x.cut&&i===n-1)return;k.arc={};for(const c of k.q.hs==='w'?['hl','hr','fl','fr']:['fl','fr']){const leg=c[0]==='f',sd=c[1]==='l'?1:-1,R=leg?.44:.36,D=[],E0=[];
+  for(let j=0;j<=20;j++){const q=seg(x,i,j/20),b=spine(q),L=leg?H.L.hip:H.L.sho,m=V([sd*L[0],L[1],L[2]]).applyQuaternion(leg?b.pq:b.cq).add(leg?b.p:b.c),v=V(q[c]).sub(m),fw=V([0,0,1]).applyQuaternion(leg?b.pq:b.cq);D.push(v.length());E0.push([v,fw,V(q[c])])}
+  const mn=Math.min(...D),j=D.indexOf(mn);if(mn>=Math.min(R,D[0]-.04,D[20]-.04)||E0[0][2].distanceTo(E0[20][2])<.3)continue;
+  const[v,fw]=E0[j];if(leg&&fw.y<-.3)continue;const a=v.dot(fw),need=-a+Math.sqrt(Math.max(0,a*a+R*R-mn*mn)),w=Math.sin(Math.PI*j/20)**2;k.arc[c]=fw.multiplyScalar(Math.min(.4,need/Math.max(.35,w))).toArray()}})};
+const build=x=>{if(x.K)return x;x.adv=x.adv||0;let ks=x.keys.map(k=>({d:k[0],q:pose(k[1]),t:k[2]||'',e:k[3]||'s'}));
  const allC=ks.every(k=>k.q.hs==='c');
  for(const k of ks){const q=k.q;if(q.hs==='p')for(const h of['hl','hr'])q[h]=q[h].map((v,i)=>v+q.p[i]);
   if(q.hs==='c'&&!allC){const b=spine(q);for(const h of['hl','hr'])q[h]=V(q[h]).applyQuaternion(b.cq).add(b.c).toArray();for(const h of['el','er'])q[h]=V(q[h]).applyQuaternion(b.cq).toArray()}
   if(q.hs!=='c'||!allC)q.hs='w'}
- x.adv=x.adv||0;if(x.mir!==undefined){ks=ks.concat(ks.map(k=>({...k,q:flip(k.q,x.mir)})));x.adv=2*x.mir}
- x.K=ks;x.T=ks.reduce((s,k)=>s+k.d,0)-(x.cut?0:0);return x};
-const at=(x,ph)=>{const K=x.K,n=K.length;let t=((ph%1)+1)%1*x.T,i=0;while(i<n-1&&t>=K[i].d){t-=K[i].d;i++}
- const u=Math.min(1,t/K[i].d),g=j=>{const w=Math.floor(j/n);return shift(K[j-w*n].q,w*x.adv)};
- if(x.cut&&i===n-1)return{q:K[i].q,t:K[i].t};
- return{q:x.gait?cat(g(i-1),g(i),g(i+1),g(i+2),u):mix(K[i].q,g(i+1),(E[K[i].e]||E.s)(u)),t:K[i].t}};
+ if(x.mir!==undefined){ks=ks.concat(ks.map(k=>({...k,q:flip(k.q,x.mir)})));x.adv=2*x.mir}
+ x.K=ks;x.T=ks.reduce((s,k)=>s+k.d,0);if(!x.gait)arcs(x);return x};
+// Flow through the positions: speed carries across each one, and only drops to zero where the movement really stops or turns.
+// (Monotone cubic, so planted hands and feet stay planted and nothing overshoots.)
+const slope=(a,b,da,db)=>a*b<=0?0:(2*db+da+db+2*da)/((2*db+da)/a+(db+2*da)/b);
+const flow=(a,b,c,d,da,db,dc,u)=>{const f=(w,x,y,z)=>{if(x===y)return x;const m=(y-x)/db,l=slope((x-w)/da,m,da,db)*db,r=slope(m,(z-y)/dc,db,dc)*db,u2=u*u,u3=u2*u;return x+(3*u2-2*u3)*(y-x)+(u3-2*u2+u)*l+(u3-u2)*r},o={hs:b.hs};
+ for(const k in b)if(k!=='hs'){const x=b[k],w=a[k]??x,y=c[k]??x,z=d[k]??y;o[k]=Array.isArray(x)?x.map((v,i)=>f(w[i],v,y[i],z[i])):typeof x==='number'?f(w,x,y,z):x}return o};
+const seg=(x,i,u)=>{const K=x.K,n=K.length,g=j=>{const w=Math.floor(j/n);return shift(K[j-w*n].q,w*x.adv)},d=j=>K[(j+n)%n].d;
+ if(x.gait)return cat(g(i-1),g(i),g(i+1),g(i+2),u);
+ const q=flow(x.cut&&!i?g(i):g(i-1),g(i),g(i+1),x.cut&&i===n-2?g(i+1):g(i+2),d(i-1),d(i),d(i+1),u),A=K[i].arc,w=Math.sin(Math.PI*u)**2;for(const c in A)q[c]=q[c].map((v,j)=>v+w*A[c][j]);return q};
+const sample=(x,ph)=>{const K=x.K,n=K.length;let t=((ph%1)+1)%1*x.T,i=0;while(i<n-1&&t>=K[i].d){t-=K[i].d;i++}
+ return{q:x.cut&&i===n-1?K[i].q:seg(x,i,Math.min(1,t/K[i].d)),t:K[i].t}};
+// the head trails the body slightly, and the ribs breathe
+const at=(x,ph)=>{const a=sample(x,ph);if(x.rec)return a;const q={...a.q},l=sample(x,ph-(x.cut?0:.06/x.T)).q,c=Math.max(1,Math.round(x.T/3.4)),br=Math.sin(ph*c*2*Math.PI);q.n=l.n;q.s=[q.s[0]-.7*br,q.s[1],q.s[2]];return{q,t:a.t}};
 // two-bone IK -> joint and end positions
 const ik=(a,t,l1,l2,pole)=>{const d=t.clone().sub(a);let l=d.length();const mx=(l1+l2)*.9985;if(l>mx){d.multiplyScalar(mx/l);l=mx}const mn=Math.abs(l1-l2)+.02;if(l<mn){d.setLength(mn);l=mn}const u=d.clone().multiplyScalar(1/l);
  let n=pole.clone().addScaledVector(u,-pole.dot(u));if(n.lengthSq()<1e-6)n.set(0,0,1).addScaledVector(u,-u.z);n.normalize();const c=(l1*l1+l*l-l2*l2)/(2*l),h=Math.sqrt(Math.max(0,l1*l1-c*c));
@@ -70,16 +81,16 @@ const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3
 const about=(q,v)=>{const w=v.clone().applyQuaternion(q.clone().invert());return Math.atan2(w.x,w.z)};
 const restTwist={},restArm={};for(const s of['l','r']){const r=B['fa1'+s].rest;restTwist[s]=about(r,V([0,0,1]).applyQuaternion(B['ha'+s].rest));restArm[s]=V([0,-1,0]).applyQuaternion(B['ua1'+s].rest)}
 const frame=(y,front)=>{const z=front.clone().addScaledVector(y,-front.dot(y));if(z.lengthSq()<1e-4)z.set(.01,.02,1).addScaledVector(y,-(y.x*.01+y.y*.02+y.z));z.normalize();return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(y,z),y,z))};
-const apply=(q,g)=>{const b=spine(q),up=(o,f)=>o.clone().applyQuaternion(f);
+const apply=(q,g,P)=>{const b=spine(q),up=(o,f)=>o.clone().applyQuaternion(f);
  put('pelvis',b.p,b.pq);put('waist',b.w,b.wq);put('chest',b.c,b.cq);
  const nq=q3(q.n),nk=b.c.clone().add(up(V(H.L.neck),b.cq)),kq=b.cq.clone().multiply(qi.clone().identity().slerp(nq,.5)),hp=nk.clone().add(up(V(H.L.head).sub(V(H.L.neck)),kq)),hq=b.cq.clone().multiply(nq);put('neck',nk,kq);put('head',hp,hq);
  J.p=b.p;J.c=b.c;J.cq=b.cq;J.hd=hp.clone().add(up(V([0,.19,0]),hq));
  for(const s of['l','r']){const x=s==='l'?1:-1;
-  const hip=b.p.clone().add(up(V([x*H.L.hip[0],H.L.hip[1],H.L.hip[2]]),b.pq)),kp=V(q['k'+s]),l=ik(hip,V(q['f'+s]),L.thigh,L.shin,kp);
+  const hip=b.p.clone().add(up(V([x*H.L.hip[0],H.L.hip[1],H.L.hip[2]]),b.pq)),kp=P?P['k'+s]:V(q['k'+s]),l=ik(hip,V(q['f'+s]),L.thigh,L.shin,kp);
   orient(B['th'+s],hip,l.j,l.n);orient(B['sh'+s],l.j,l.e,l.n);
   const w=q3([q['t'+s],x*q['y'+s],0]),rel=B['sh'+s].quaternion.clone().multiply(q3([q['t'+s],0,0])),F=B['ft'+s];F.position.copy(l.e);F.quaternion.copy(w).slerp(rel,Math.max(0,Math.min(1,q['a'+s])));
   // shoulder blade: the joint rises and glides forward as the arm reaches
-  const tg=V(q['h'+s]),pl=V(q['e'+s]);if(q.hs==='c'){tg.applyQuaternion(b.cq).add(b.c);pl.applyQuaternion(b.cq)}
+  const tg=V(q['h'+s]),pl=V(q['e'+s]);if(q.hs==='c'){tg.applyQuaternion(b.cq).add(b.c);pl.applyQuaternion(b.cq)}if(P)pl.copy(P['e'+s]);
   const s0=V([x*H.L.sho[0],H.L.sho[1],H.L.sho[2]]),aim=tg.clone().sub(b.c.clone().add(up(s0,b.cq))).applyQuaternion(b.cq.clone().invert()),far=smooth(.25,.6,aim.length());aim.normalize();
   const el=smooth(-.1,.95,aim.y)*far;s0.add(V([-x*.028*el,.05*el,.022*smooth(.2,1,aim.z)*far-.012*el]));
   const sh=b.c.clone().add(up(s0,b.cq)),cl=V([x*H.L.cla[0],H.L.cla[1],H.L.cla[2]]),rs=V([x*H.L.sho[0],H.L.sho[1],H.L.sho[2]]).sub(cl).normalize();
@@ -95,8 +106,16 @@ const apply=(q,g)=>{const b=spine(q),up=(o,f)=>o.clone().applyQuaternion(f);
   const ad=a.j.clone().sub(sh).normalize(),loc=ad.clone().applyQuaternion(b.cq.clone().invert()),sw=b.cq.clone().multiply(new T.Quaternion().setFromUnitVectors(restArm[s],loc)).multiply(B['ua1'+s].rest);put('ua1'+s,sh,sw.slerp(B['ua2'+s].quaternion,.5));
   const fq=B['fa1'+s].quaternion;let tw=about(fq,up(V([0,0,1]),hq2))-restTwist[s];tw=Math.atan2(Math.sin(tw),Math.cos(tw));put('fa2'+s,a.j,fq.clone().multiply(new T.Quaternion().setFromAxisAngle(UP,tw*.62)));fq.multiply(new T.Quaternion().setFromAxisAngle(UP,tw*.18));
   J['h'+s]=a.e.clone().addScaledVector(dir,L.grip).addScaledVector(palm,g.hold==='fist'?.024:0);J['q'+s]=hq2;
-  J['s'+s]=sh;J['e'+s]=a.j;J['w'+s]=a.e;J['k'+s]=l.j;J['f'+s]=l.e;J['o'+s]=F.position.clone().add(V([0,-.07,.19]).applyQuaternion(F.quaternion))}
+  J['nk'+s]=l.n;J['uk'+s]=l.e.clone().sub(hip).normalize();J['ne'+s]=a.n;J['ue'+s]=a.e.clone().sub(sh).normalize();J['s'+s]=sh;J['e'+s]=a.j;J['w'+s]=a.e;J['k'+s]=l.j;J['f'+s]=l.e;J['o'+s]=F.position.clone().add(V([0,-.07,.19]).applyQuaternion(F.quaternion))}
  return J};
+// Elbows and knees swing round gradually. Without this, a joint can snap to the other side when a limb lines up with its bend direction.
+const LIMB=['kl','kr','el','er'];
+const joints=x=>{if(x.J)return x.J;const M=Math.max(24,Math.round(x.T*60)),R=[];for(let i=0;i<M;i++){apply(sample(x,i/M*.99999).q,how(x));R.push(Object.fromEntries(LIMB.map(l=>[l,[J['u'+l].clone(),J['n'+l].clone()]])))}
+ const W=Math.round(.16*M/x.T),out={M};for(const l of LIMB){const f=[],th=[];let F=R[0][l][1].clone(),u0=R[0][l][0],last=0;
+  for(let i=0;i<3*M;i++){const[u,n]=R[i%M][l];F.applyQuaternion(new T.Quaternion().setFromUnitVectors(u0,u)).addScaledVector(u,-F.dot(u)).normalize();u0=u;let a=Math.atan2(new T.Vector3().crossVectors(F,n).dot(u),F.dot(n));a+=2*Math.PI*Math.round((last-a)/(2*Math.PI));last=a;f.push(F.clone());th.push(a)}
+  out[l]=[];for(let i=0;i<M;i++){const c=M+i;let s=0,w=0;for(let j=-W;j<=W;j++){if(x.cut&&(i+j<0||i+j>=M))continue;const k=Math.exp(-4.5*(j/W)**2);s+=k*th[c+j];w+=k}out[l].push(f[c].clone().applyAxisAngle(R[i][l][0],s/w))}}
+ return x.J=out};
+const poles=(x,ph)=>{const P=joints(x),t=((ph%1)+1)%1*P.M,i=Math.floor(t)%P.M,j=x.cut?Math.min(P.M-1,i+1):(i+1)%P.M;return Object.fromEntries(LIMB.map(l=>[l,P[l][i].clone().lerp(P[l][j],t-Math.floor(t))]))};
 const GR={pro:[-1,0,0],sup:[1,0,0]};
 const how=x=>x.how||(x.how={hold:x.hand||((x.eq||[]).some(e=>HOLD.test(Array.isArray(e)?e[0]:e))?'fist':x.keys.some(k=>k[1].d||k[1].dl)?'open':'soft'),thumb:typeof x.g==='string'?GR[x.g]:x.g});
 const paint=x=>{hands(how(x).hold);for(const g of[skin.body,skin.shorts]){const h=g.attributes.hot,n=h.count;h.array.fill(0);for(const k of x.m){const o=H.muscles.indexOf(k)*n;for(let i=0;i<n;i++)if(g.masks[o+i]>h.array[i])h.array[i]=g.masks[o+i]}h.needsUpdate=true}};
@@ -134,7 +153,7 @@ const eq={
  band:a=>{const n=a.k==='press'?2:a.k==='gm'?4:1,r=[...Array(n)].map(()=>rod(.012,'plate'));const o=[...r];if(a.k==='press')o.push(box(.12,.06,.06,'gear',a.at));return{o,x:a.at?[a.at]:[],u:J=>{if(a.k==='apart')r[0].aim(J.hl,J.hr);if(a.k==='press'){r[0].aim(V(a.at),J.hl);r[1].aim(V(a.at),J.hr)}if(a.k==='gm'){const n=x=>V([x,.27,-.1]).applyQuaternion(J.cq).add(J.c);r[0].aim(J.fl.clone().setY(.02),J.hl);r[1].aim(J.fr.clone().setY(.02),J.hr);r[2].aim(J.hl,n(.06));r[3].aim(J.hr,n(-.06))}}}},
  trx:a=>{const r=[rod(.01,'plate'),rod(.01,'plate')],h=[cyl(.016,.14,'gear',null,'x'),cyl(.016,.14,'gear',null,'x')];return{o:[...r,...h,cyl(.02,1.4,'steel',a.at,'x'),post(.7,a.at[2],a.at[1]),post(-.7,a.at[2],a.at[1])],x:[a.at],u:J=>{r[0].aim(V(a.at),J.hl);r[1].aim(V(a.at),J.hr);h[0].position.copy(J.hl);h[1].position.copy(J.hr)}}},
  rope:()=>{const N=26,r=[...Array(N)].map(()=>rod(.007,'plate'));return{o:r,x:[[0,2.15,0]],u:(J,q,ph)=>{const an=ph*4*Math.PI,c=mid(J.hl,J.hr),w=J.hl.x;let last=null;for(let i=0;i<=N;i++){const u=i/N,s=Math.sin(u*Math.PI),k=Math.pow(s,.6),pt=V([w*Math.cos(u*Math.PI)*(1+.25*s),c.y+Math.cos(an)*k*(Math.cos(an)<0?c.y-.03:1.1),c.z-Math.sin(an)*k*.85]);if(last)r[i-1].aim(last,pt);last=pt}}}},
- sled:a=>{const g=grp(box(.62,.05,.9,'gear',[0,.05,.35]),box(.07,.09,1.05,'steel',[.28,.05,.35]),box(.07,.09,1.05,'steel',[-.28,.05,.35]),cyl(.03,.5,'steel',[0,.3,.4]));for(let i=0;i<4;i++)g.add(cyl(.225,.05,i%2?'gear':'plate',[0,.11+i*.055,.4]));if(!a?.pull)g.add(post(.22,0,1.12,.024),post(-.22,0,1.12,.024));const r=[rod(.017,'plate'),rod(.017,'plate')],o=[g];if(a?.pull)o.push(...r);
+ sled:a=>{const Z=a?.pull?.4:.235,H=a?.pull?.5:.665;const g=grp(box(.62,.05,.9,'gear',[0,.05,.35]),box(.07,.09,1.05,'steel',[.28,.05,.35]),box(.07,.09,1.05,'steel',[-.28,.05,.35]),cyl(.026,H,'steel',[0,.05+H/2,Z]));for(let i=0;i<4;i++)g.add(cyl(.2,.05,i%2?'gear':'plate',[0,.11+i*.055,Z]));if(!a?.pull)g.add(post(.22,0,1.12,.024),post(-.22,0,1.12,.024));const r=[rod(.017,'plate'),rod(.017,'plate')],o=[g];if(a?.pull)o.push(...r);
   return{o,x:a?.pull?[[.3,.3,2.1],[-.3,0,2.1]]:[[.3,0,1.6],[-.3,0,1.6]],u:(J,q)=>{if(a?.pull){g.position.set(0,0,q.b[2]);const f=J.hl.z>J.hr.z?J.hl:J.hr,b=f===J.hl?J.hr:J.hl;r[0].aim(V([0,.12,q.b[2]-.1]),f);r[1].aim(f,b)}else g.position.set(0,0,mid(J.hl,J.hr).z)}}},
  rower:()=>{const seat=box(.28,.05,.24,'gear'),h=cyl(.014,.5,'steel',null,'x'),c=rod(.006,'steel');return{o:[seat,h,c,box(.07,.07,1.85,'steel',[0,.29,-.05]),box(.5,.05,.07,'gear',[0,.025,-.85]),box(.06,.27,.06,'gear',[0,.14,-.85]),cyl(.25,.13,'gear',[0,.4,1.05],'x'),cyl(.17,.14,'plate',[0,.4,1.05],'x'),box(.5,.05,.07,'gear',[0,.025,1.05]),box(.05,.5,.05,'gear',[0,.72,.92]),box(.2,.15,.03,'gear',[0,1,.88]),box(.13,.02,.28,'gear',[.12,.24,.62]),box(.13,.02,.28,'gear',[-.12,.24,.62])],x:[[0,1.05,1.3],[0,0,-.9]],u:J=>{seat.position.set(0,.345,J.p.z);const m=mid(J.hl,J.hr);h.position.copy(m);c.aim(m,V([0,.52,.98]))}}},
  ski:()=>{const r=[rod(.006,'plate'),rod(.006,'plate')],h=[cyl(.016,.15,'gear'),cyl(.016,.15,'gear')];return{o:[...r,...h,box(.12,2.1,.1,'steel',[0,1.05,.86]),box(.6,.04,.75,'gear',[0,.0,.6]),box(.62,.07,.07,'gear',[0,2.1,.78]),cyl(.23,.14,'gear',[0,1.72,.9],'z'),cyl(.15,.15,'plate',[0,1.72,.89],'z'),box(.2,.15,.03,'gear',[0,1.33,.79])],x:[[0,2.15,.95],[0,0,.95]],u:J=>{h[0].position.copy(J.hl);h[1].position.copy(J.hr);r[0].aim(V([.24,2.09,.75]),J.hl);r[1].aim(V([-.24,2.09,.75]),J.hr)}}},
@@ -143,7 +162,7 @@ const eq={
   return{o,x:[[0,0,1.05],[0,1.3,.6],[0,0,-.55]],u:(J,q,ph)=>{['l','r'].forEach((s,i)=>{const x=i?-1:1,p=J['f'+s].clone().add(V([0,-.09,.09]));p.x=x*.13;ped[i].position.copy(p);cr[i].aim(V([x*.06,C0.y,C0.z]),V([x*.07,p.y,p.z]));h[i].aim(a.fan?V([x*.24,.45,.4]):V([0,1.05,.5]),J['h'+s])});w.rotation.x=ph*(a.fan?-6.283:0)}}},
 };
 const gear=x=>{if(x.G)return x.G;const g=new T.Group(),us=[],xs=[];for(const e of x.eq||[]){const[k,a]=Array.isArray(e)?e:[e];const r=eq[k](a||{});r.o.forEach(o=>g.add(o));if(r.u)us.push(r.u);if(r.x)xs.push(...r.x)}return x.G={g,u:(...a)=>us.forEach(f=>f(...a)),x:xs}};
-const set=(x,ph)=>{build(x);const a=at(x,ph);apply(a.q,how(x));gear(x).u(J,a.q,ph);return a};
+const set=(x,ph)=>{build(x);const a=at(x,ph);apply(a.q,how(x),poles(x,ph));gear(x).u(J,a.q,ph);return a};
 // points that must stay in frame, relative to the travelling camera
 const points=x=>{const P=gear(x).x.map(V);for(let i=0;i<14;i++){const a=set(x,i/14),z=x.adv*i/14;for(const k of['p','hd','hl','hr','el','er','kl','kr','ol','or','fl','fr'])P.push(J[k].clone().add(V([0,0,-z])));const E=(x.eq||[]).map(e=>Array.isArray(e)?e:[e,{}]),b=E.find(e=>e[0]==='bar'||e[0]==='trap');if(b){const m=b[1].at==='c'?J.c:b[1].at==='e'?mid(J.el,J.er):mid(J.hl,J.hr),w=b[0]==='trap'?.95:(b[1].len||2)/2;for(const sx of[w,-w])for(const y of[.2,-.2])P.push(m.clone().add(V([sx,y,-z])))}if(E.some(e=>/^db|^kb/.test(e[0])))for(const h of[J.hl,J.hr])P.push(h.clone().add(V([0,.16,-z])))}return P};
 return{ready:Promise.all(waits),T,V,fig,C,mats,build,set,gear,paint,points,J}})();

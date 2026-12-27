@@ -34,7 +34,7 @@ const view=v=>{az=(v==null?cur.v:v)*Math.PI/180;elv=.2;mark(v);want=true};
 const script=s=>new Promise((ok,no)=>{const e=el('script');e.src=s;e.onload=ok;e.onerror=()=>{e.remove();no(Error(s))};document.head.append(e)});
 const STAGE=0xc4c8cf;
 const load=()=>ready||(ready=(async()=>{const have={three:()=>window.THREE,human:()=>typeof HUMAN!=='undefined',rig:()=>typeof Rig!=='undefined',moves:()=>typeof MOVES!=='undefined'};
- if(!have.moves())await script('moves.js');by=Object.fromEntries(MOVES.map(m=>[m.id,m]));info();
+ if(typeof MOCAP==='undefined')await script('mocap.js');if(!have.moves())await script('moves.js');by=Object.fromEntries(MOVES.map(m=>[m.id,m]));info();
  if(!have.three())await script('three.min.js');if(!have.human())await script('human.js');if(!have.rig())await script('rig.js');T=window.THREE;
  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'})}catch(e){throw Error('gl')}
  R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
