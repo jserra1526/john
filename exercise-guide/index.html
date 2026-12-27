@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hyrox exercise guide</title>
-<meta name="claude:search" content="Animated 3D guide to every exercise in a 15-week HYROX training plan: warm-ups, stretches, cardio, race stations and lifts. Pick an exercise or a training day, then rotate, slow down and step through each movement. A lifelike human figure on a bright blue stage shows the working muscles in coral. Also: exercise library, form guide, workout viewer.">
+<meta name="claude:search" content="Animated 3D guide to every exercise in a 15-week HYROX training plan: warm-ups, stretches, cardio, race stations and lifts. Pick an exercise or a training day, then rotate, slow down and step through each movement. A lifelike human figure on a bright blue stage shows the working muscles in coral. Each training day has set ticks, a rest timer, and a weight and result log that saves to the viewer's own account. Also: gym workout tracker, exercise library, form guide, workout viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -56,9 +56,22 @@ main{max-width:1400px;margin:auto;padding:20px 16px calc(48px + env(safe-area-in
 .go button{display:flex;align-items:center;gap:10px;min-height:56px;border:0;border-radius:12px;background:var(--tint);padding:0 14px 0 0;overflow:hidden;font-weight:600;text-align:left}
 .go canvas{width:56px;height:56px;background:var(--blue);flex:none}
 .go button[aria-current=true]{outline:3px solid var(--hot)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.prog{margin:0 0 4px}.prog b{font-weight:600}.prog progress{display:block;width:100%;max-width:640px;height:10px;margin:6px 0;accent-color:var(--blue)}
+.ticks,.log{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:flex-end}
+.tick{min-width:52px;min-height:48px;border:2px solid var(--line);border-radius:12px;background:none;font-weight:600;font-size:18px;padding:0 14px}
+.tick[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.log label{font-size:15px;font-weight:600;display:grid;gap:3px}.log input{width:132px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:18px;font-weight:400}
+.soft{min-height:48px;border:0;border-radius:12px;background:var(--tint);padding:6px 14px;font-weight:600;text-align:left;justify-self:start;overflow-wrap:anywhere}.soft:disabled{opacity:1;cursor:default;background:none;padding-left:0;font-weight:400;color:var(--soft)}
+#rest{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#101a7c;color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+#rest .row{max-width:640px;margin:auto;flex-wrap:nowrap;min-height:48px}#rest .b{min-height:48px}#rest span:not(.sr){font-weight:600;margin-right:4px}#rest [aria-label^=Start]{flex:1;padding:0 4px}
+#rest strong{flex:1;font:700 34px/1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#rest.over{background:var(--hot);color:#1b0803}#rest.over .b{background:#1b0803}
+body.gym main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 footer{color:var(--soft);font-size:15px;margin-top:36px;max-width:68ch}
 @media(min-width:900px){#wrap{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);grid-template-rows:1fr auto}#view{height:min(66vh,620px)}#info{grid-column:2;grid-row:1/3;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}#ctl{padding:8px 24px 20px}main{padding-inline:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
-.it{grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:24px;align-items:center}.it .go{grid-column:2;grid-row:1/4;margin:0;justify-content:flex-end;max-width:520px}}
+.it{grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:24px;align-items:center}.it>*{grid-column:1}.it .go{grid-column:2;grid-row:1/8;margin:0;justify-content:flex-end;max-width:520px}}
 </style></head><body>
 <section id="stage" aria-label="3D exercise viewer"><div id="wrap">
 <div id="view"><canvas id="gl" tabindex="0" role="img" aria-label="Animated 3D figure"></canvas><div id="wait">Loading the 3D figure…</div><div id="cap"></div></div>
@@ -67,7 +80,7 @@ footer{color:var(--soft);font-size:15px;margin-top:36px;max-width:68ch}
 <div class="row" id="views"><button class="b" data-v="auto" aria-label="Best view">Best</button><button class="b" data-v="0">Front</button><button class="b" data-v="90">Side</button><button class="b" data-v="180">Back</button><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button></div>
 </div>
 <div id="info"><h1 id="name"></h1><p id="dose" hidden></p><p id="note" hidden></p><p id="mus"></p><ol id="cues"></ol><p id="no"></p>
-<div class="row"><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button></div></div>
+<div class="row"><button class="b" id="prev">Previous</button><button class="b" id="next">Next</button></div><div class="row" id="back" hidden><button class="b">Back to my session</button></div></div>
 </div></section>
 <main>
 <div class="seg"><button id="tl" aria-pressed="true">All exercises</button><button id="ts" aria-pressed="false">By training day</button></div>
@@ -75,7 +88,7 @@ footer{color:var(--soft);font-size:15px;margin-top:36px;max-width:68ch}
 <section id="ses" hidden><div class="pick"><label>Week<select id="wk"></select></label><label>Day<select id="dy"></select></label></div><div id="day"></div></section>
 <footer>These animations show the general shape of each movement, not a perfect copy of your own technique. Stop if something hurts, and ask your coach or physio about any lift or stretch that bothers you.</footer>
 </main>
-<script src="three.min.js"></script><script src="human.js"></script><script src="rig.js"></script><script src="moves.js"></script>
+<script src="three.min.js"></script><script src="human.js"></script><script src="rig.js"></script><script src="moves.js"></script><script src="gym.js"></script>
 <script>
 {const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ML={quads:'front thighs',hams:'hamstrings',glutes:'glutes',calves:'calves',adductors:'inner thighs',hipflex:'hip flexors',abs:'abs',lowback:'lower back',back:'upper back',chest:'chest',delts:'shoulders',biceps:'biceps',triceps:'triceps',forearms:'grip'};
@@ -149,12 +162,13 @@ const START=new Date(2026,11,21),WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const dateOf=d=>new Date(2026,11,21+(d.w-1)*7+WD.indexOf(d.wd)),fmt=d=>dateOf(d).toLocaleDateString('en-AU',{day:'numeric',month:'short'});
 const days=()=>plan.filter(d=>d.w===+$('wk').value);
 const fillDays=k=>{$('dy').replaceChildren(...days().map((d,i)=>{const o=el('option','',d.wd+' '+fmt(d));o.value=i;return o}));$('dy').value=Math.min(k||0,days().length-1)};
-const dayView=()=>{const d=days()[+$('dy').value],D=$('day');store.set('hx-day',$('wk').value+'-'+$('dy').value);const q=[];D.replaceChildren(el('h2','',d.name.toLowerCase().replace(/^./,s=>s.toUpperCase()).replace(/\b(am|pm|hyrox|brisbane)\b/gi,s=>/bris/i.test(s)?'Brisbane':s.toUpperCase())+', '+d.dur));
- for(const[h,rest,rounds,rows]of d.s){D.append(el('h3','',h.replace(/^((?:AM |PM )?)\d+\. /,'$1')));const t=[rounds&&!/round/i.test(h)?rounds+' rounds.':'',rest].filter(Boolean).join(' ');if(t)D.append(el('p','rest',t));
-  for(const[n,dose,note,ids]of rows){const r=el('div','it');r.append(el('strong','',n));if(dose)r.append(el('p','d',dose));if(note)r.append(el('p','',note));if(ids.length){const g=el('div','go');for(const id of ids){const i=q.length;q.push({id,dose:(n.toLowerCase()===by[id].n.toLowerCase()?'':n+': ')+dose,note});const b=el('button');b.dataset.q=i;b.dataset.tab='ses';b.append(ticket(id),el('span','',by[id].n));b.onclick=()=>show(i,true);g.append(b)}r.append(g)}D.append(r)}}
+const dayView=()=>{const d=days()[+$('dy').value],D=$('day'),key=d.w+'-'+d.wd,G=Gym.day(key,dateOf(d),{date:k=>{const x=plan.find(p=>p.w+'-'+p.wd===k);return x&&dateOf(x)}});store.set('hx-day',$('wk').value+'-'+$('dy').value);const q=[];D.replaceChildren(el('h2','',d.name.toLowerCase().replace(/^./,s=>s.toUpperCase()).replace(/\b(am|pm|hyrox|brisbane)\b/gi,s=>/bris/i.test(s)?'Brisbane':s.toUpperCase())+', '+d.dur),G.head);
+ d.s.forEach((sec,si)=>{const[h,rest,rounds,rows]=sec;D.append(el('h3','',h.replace(/^((?:AM |PM )?)\d+\. /,'$1')));const t=[rounds&&!/round/i.test(h)?rounds+' rounds.':'',rest].filter(Boolean).join(' ');if(t)D.append(el('p','rest',t));
+  rows.forEach(([n,dose,note,ids],ri)=>{const r=el('div','it');r.append(el('strong','',n));if(dose)r.append(el('p','d',dose));if(note)r.append(el('p','',note));G.row(r,si,ri,sec);if(ids.length){const g=el('div','go');for(const id of ids){const i=q.length;q.push({id,dose:(n.toLowerCase()===by[id].n.toLowerCase()?'':n+': ')+dose,note,r});const b=el('button');b.dataset.q=i;b.dataset.tab='ses';b.append(ticket(id),el('span','',by[id].n));b.onclick=()=>show(i,true);g.append(b)}r.append(g)}D.append(r)})});G.done();
  return q};
 const openDay=()=>{const q=dayView();if(q.length){queue=q;show(0)}};
-const setTab=async t=>{tab=t;$('tl').setAttribute('aria-pressed',t==='lib');$('ts').setAttribute('aria-pressed',t==='ses');$('lib').hidden=t!=='lib';$('ses').hidden=t!=='ses';
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';$('back').onclick=()=>{const r=queue[qi].r;if(r)r.scrollIntoView({block:'center',behavior:still()})};document.body.append(Gym.bar);Gym.bar.hidden=true;
+const setTab=async t=>{tab=t;store.set('hx-tab',t);Gym.bar.hidden=$('back').hidden=t!=='ses';document.body.classList.toggle('gym',t==='ses');if(t==='ses')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}$('tl').setAttribute('aria-pressed',t==='lib');$('ts').setAttribute('aria-pressed',t==='ses');$('lib').hidden=t!=='lib';$('ses').hidden=t!=='ses';
  if(t==='lib'){queue=libQ();show(MOVES.indexOf(cur));return}
  if(!plan){$('day').textContent='Loading your plan…';try{const r=await fetch('plan.json');if(!r.ok)throw 0;plan=await r.json()}catch(e){$('day').textContent='Your plan didn’t load. Check your connection, then tap “By training day” again.';return}
   const wk=[...new Map(plan.map(d=>[d.w,d.title]))];$('wk').replaceChildren(...wk.map(([w,t])=>{const o=el('option','',t);o.value=w;return o}));
@@ -164,7 +178,7 @@ const setTab=async t=>{tab=t;$('tl').setAttribute('aria-pressed',t==='lib');$('t
 $('tl').onclick=()=>setTab('lib');$('ts').onclick=()=>setTab('ses');$('wk').onchange=()=>{fillDays(0);openDay()};$('dy').onchange=openDay;
 const fromHash=()=>{const i=MOVES.findIndex(m=>m.id===location.hash.slice(1));return i};
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&MOVES[i]!==cur){if(tab!=='lib')setTab('lib');show(i)}});
-const h0=fromHash();show(h0>=0?h0:MOVES.findIndex(m=>m.id==='wall-ball'));listing();
+const h0=fromHash();show(h0>=0?h0:MOVES.findIndex(m=>m.id==='wall-ball'));listing();if(store.get('hx-tab')==='ses'&&h0<0)setTab('ses');
 if(R)Rig.ready.then(()=>{$('wait').style.display='none';requestAnimationFrame(loop)})
 window.__dbg={ready:Rig.ready,by,thumb,step(id,p,a){cur=by[id];ph=p;view('auto');if(a!=null)az=a*Math.PI/180;play=false;size();draw()}}}
 </script></body></html>
