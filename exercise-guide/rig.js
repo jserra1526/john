@@ -4,7 +4,7 @@ const Rig=(()=>{
 THREE.ColorManagement.legacyMode=false; // treat hex colours as sRGB
 const T=THREE,V=(a=[0,0,0])=>new T.Vector3(a[0],a[1],a[2]),D=Math.PI/180,Y=V([0,1,0]);
 const L={thigh:.44,shin:.42,upper:.3,fore:.26,grip:.07};
-const C={work:0xff5340,steel:0xc4c8ce,pole:0x8b8f97,rope:0x9a9da3,gear:0x24262a,plate:0xe3c22c,iron:0x303338,edge:0x8f9298,mat:0x45484f,line:0x3a3c42,wood:0x6b5a48};
+const C={work:0xff5340,steel:0xc4c8ce,pole:0x8b8f97,rope:0x9a9da3,gear:0x24262a,plate:0xe3c22c,iron:0x303338,edge:0x8f9298,mat:0x45484f,line:0x3a3c42,black:0x1d1f23,lime:0xc3da2e,cord:0xd4d6d8,white:0xd8d6cf,panel:0x9b9ea3,wood:0x6b5a48};
 const mat=(c,r=.7,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const mats={};for(const k in C)mats[k]=mat(C[k],k==='steel'?.32:k==='gear'||k==='iron'?.5:.75,k==='steel'?.35:0);
 const mesh=(g,m,p)=>{const o=new T.Mesh(g,typeof m==='string'?mats[m]:m);o.castShadow=o.receiveShadow=true;if(p)o.position.set(...p);return o};
@@ -14,6 +14,7 @@ const box=(x,y,z,m,p)=>mesh(new T.BoxGeometry(x,y,z),m,p);
 const cyl=(r,h,m,p,ax)=>{const o=mesh(new T.CylinderGeometry(r,r,h,24),m,p);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;return o};
 // a black weight plate with a pale ring on each face, on a bar along x
 const disc=(r,w,x)=>[cyl(r,w,'iron',[x,0,0],'x'),...[1,-1].map(s=>{const t=mesh(new T.TorusGeometry(r*.8,.0035,6,40),'edge',[x+s*w/2,0,0]);t.rotation.y=Math.PI/2;t.castShadow=false;return t})];
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t},GRIP=new T.Quaternion().setFromAxisAngle(V([1,0,0]),Math.PI/2);
 // a rod re-aimed between two points each frame
 const rod=(r,m)=>{const o=mesh(new T.CylinderGeometry(r,r,1,10),m);o.aim=(a,b)=>{const d=b.clone().sub(a),l=d.length()||1e-4;o.position.copy(a).addScaledVector(d,.5);o.scale.y=l;o.quaternion.setFromUnitVectors(Y,d.multiplyScalar(1/l))};return o};
 
@@ -145,8 +146,17 @@ const eq={
  kb:()=>{const l=kbell(),r=kbell();return{o:[l,r],u:J=>{for(const[g,s]of[[l,'l'],[r,'r']]){const h=J['h'+s];g.position.copy(h);const up=Math.max(0,Math.min(1,(h.y-J['e'+s].y+.15)/.3)),back=J['w'+s].clone().sub(h).normalize().multiplyScalar(.75).add(V([s==='l'?.6:-.6,0,-.25])).normalize();const d=V([0,-1,0]).lerp(back,up).normalize();g.quaternion.setFromUnitVectors(V([0,-1,0]),d)}}}},
  bag:()=>{const g=mesh(new T.CapsuleGeometry(.115,.52,8,18),'gear');const s1=cyl(.118,.05,'plate',[0,.17,0]),s2=cyl(.118,.05,'plate',[0,-.17,0]);g.add(s1,s2);return{o:[g],u:J=>{g.position.copy(V([0,.3,-.135]).applyQuaternion(J.cq).add(J.c));g.quaternion.copy(J.cq).multiply(q3([0,0,90]))}}},
  pack:()=>{const g=grp(box(.27,.36,.15,'plate',[0,.08,-.17]),box(.22,.13,.07,'gear',[0,.02,-.27]));return{o:[g],u:J=>{g.position.copy(J.c);g.quaternion.copy(J.cq)}}},
- mball:a=>{const g=ball(.17,'gear');g.add(cyl(.171,.035,'plate'));return{o:[g],u:(J,q)=>g.position.set(...q.b)}},
- target:a=>({o:[box(1.2,3.3,.06,'pole',[0,1.65,a.z+.03]),cyl(.2,.02,'plate',[0,3,a.z-.01],'z'),cyl(.09,.03,'work',[0,3,a.z-.01],'z')],x:[[0,3.2,a.z]]}),
+ // black medicine ball with a pale laced band
+ mball:()=>{const g=ball(.17,'black'),t=canvas(512,64,(c,w,h)=>{c.fillStyle='#dedbd2';c.fillRect(0,0,w,h);c.fillStyle='#8d8a82';c.fillRect(0,0,w,3);c.fillRect(0,h-3,w,3);c.strokeStyle='#1a1b1d';c.lineWidth=5;for(let x=0;x<w;x+=32){c.beginPath();c.moveTo(x+7,15);c.lineTo(x+25,h-15);c.moveTo(x+25,15);c.lineTo(x+7,h-15);c.stroke()}});
+  g.material=new T.MeshStandardMaterial({color:C.black,roughness:.42});const b=mesh(new T.SphereGeometry(.1722,40,8,0,Math.PI*2,Math.PI*.4,Math.PI*.2),new T.MeshStandardMaterial({map:t,roughness:.7}));b.castShadow=false;g.add(b);
+  return{o:[g],u:(J,q)=>{g.position.set(...q.b);g.rotation.set(.12,.3,0)}}},
+ // open rig with two hanging target plates per bay: the black one at 3 m, the grey one below it
+ target:a=>{const z=a.z+.1,o=[],plate=(m,y,x)=>{const S=new T.Shape(),w=.17,h=.17,c=.035;S.moveTo(-w+c,-h);S.lineTo(w-c,-h);S.lineTo(w,-h+c);S.lineTo(w,h-.09);S.lineTo(w-.03,h-.06);S.lineTo(w-.03,h);S.lineTo(-w+.03,h);S.lineTo(-w+.03,h-.06);S.lineTo(-w,h-.09);S.lineTo(-w,-h+c);const p=mesh(new T.ExtrudeGeometry(S,{depth:.03,bevelEnabled:false}),m,[x,y,a.z]);o.push(p);
+   for(const s of[1,-1]){const k=box(.17,.009,.006,m==='black'?'panel':'black',[x,y,a.z-.003]);k.rotation.z=s*.95;k.castShadow=false;o.push(k)}};
+  for(const x of[-.78,.78,2.34])o.push(box(.075,3.55,.075,'black',[x,1.775,z+.04]),box(.075,.02,.5,'black',[x,.01,z+.04]));
+  for(const y of[2.42,3.42])o.push(box(3.2,.07,.05,'black',[.78,y,z+.04]));
+  for(const x of[0,1.56]){plate('black',3.05,x);plate('panel',2.7,x);o.push(box(.1,.035,.006,'lime',[x+.03,3.19,a.z-.004]));for(const e of[-.07,.07])o.push(box(.02,1.02,.02,'black',[x+e,2.92,a.z+.06]))}
+  return{o,x:[[0,3.5,a.z],[.78,3.4,a.z+.1],[-.78,3.4,a.z+.1]]}},
  box:a=>({o:[box(.75,a.h,.55,'wood',[0,a.h/2,a.z])],x:[[.4,0,a.z+.25]]}),
  bench:a=>({o:a.side?[box(1,.08,.3,'gear',[0,a.h-.04,a.z]),post(.4,a.z,a.h-.06),post(-.4,a.z,a.h-.06)]:[box(.3,.09,1.35,'gear',[0,.40,a.z]),post(0,a.z-.55,.36),post(0,a.z+.5,.36),box(.5,.04,.08,'gear',[0,.02,a.z-.55]),box(.5,.04,.08,'gear',[0,.02,a.z+.5])]}),
  rig:a=>({o:rig(a.y,a.z||0),x:[[.75,a.y+.05,0],[-.75,0,0]]}),
@@ -170,7 +180,18 @@ const eq={
   const hang=(from,a,b,sag)=>{let l=a,run=0;for(let i=1;i<=N;i++){const u=i/N,p=a.clone().lerp(b,u);p.y=Math.max(.014,p.y-4*u*(1-u)*sag);r[from+i-1].aim(l,p);const q=p.distanceTo(l);if(!from)M.forEach((d,k)=>{if(d>=run&&d<run+q)mk[k].aim(l.clone().lerp(p,(d-run)/q),l.clone().lerp(p,Math.min(1,(d-run+.05)/q)))});run+=q;l=p}if(!from)M.forEach((d,k)=>mk[k].visible=d<run-.05)};
   return{o,x:a?.pull?[[.3,.3,2.65],[-.3,0,2.65],[0,0,-1.6]]:[[.3,0,1.6],[-.3,0,1.6]],u:(J,q)=>{if(pl){g.position.set(0,0,q.b[2]);const f=J.hl.z>J.hr.z?J.hl:J.hr,b=f===J.hl?J.hr:J.hl;hang(0,V([0,.075,q.b[2]-.1]),f,q.g||0);r[N*2].aim(f,b);hang(N,b,V([-.59,.014,-.5]),.3)}else g.position.set(0,0,mid(J.hl,J.hr).z)}}},
  rower:()=>{const seat=box(.28,.05,.24,'gear'),h=cyl(.014,.5,'steel',null,'x'),c=rod(.006,'steel');return{o:[seat,h,c,box(.07,.07,1.85,'steel',[0,.29,-.05]),box(.5,.05,.07,'gear',[0,.025,-.85]),box(.06,.27,.06,'gear',[0,.14,-.85]),cyl(.25,.13,'gear',[0,.4,1.05],'x'),cyl(.17,.14,'plate',[0,.4,1.05],'x'),box(.5,.05,.07,'gear',[0,.025,1.05]),box(.05,.5,.05,'gear',[0,.72,.92]),box(.2,.15,.03,'gear',[0,1,.88]),box(.13,.02,.28,'gear',[.12,.24,.62]),box(.13,.02,.28,'gear',[-.12,.24,.62])],x:[[0,1.05,1.3],[0,0,-.9]],u:J=>{seat.position.set(0,.345,J.p.z);const m=mid(J.hl,J.hr);h.position.copy(m);c.aim(m,V([0,.52,.98]))}}},
- ski:()=>{const r=[rod(.006,'plate'),rod(.006,'plate')],h=[cyl(.016,.15,'gear'),cyl(.016,.15,'gear')];return{o:[...r,...h,box(.12,2.1,.1,'steel',[0,1.05,.86]),box(.6,.04,.75,'gear',[0,.0,.6]),box(.62,.07,.07,'gear',[0,2.1,.78]),cyl(.23,.14,'gear',[0,1.72,.9],'z'),cyl(.15,.15,'plate',[0,1.72,.89],'z'),box(.2,.15,.03,'gear',[0,1.33,.79])],x:[[0,2.15,.95],[0,0,.95]],u:J=>{h[0].position.copy(J.hl);h[1].position.copy(J.hr);r[0].aim(V([.24,2.09,.75]),J.hl);r[1].aim(V([-.24,2.09,.75]),J.hr)}}},
+ // tall tapered tower, flywheel low down facing the athlete, braces running back to the foot board
+ ski:()=>{const top=[.135,2.13,.79],cord=[rod(.0045,'cord'),rod(.0045,'cord')],
+  grip=()=>{const g=lathe([[0,-.088],[.03,-.088],[.031,-.08],[.019,-.055],[.0165,-.04],[.0165,.04],[.019,.055],[.0225,.07],[.0225,.078],[0,.078]],'lime');return g},h=[grip(),grip()],
+  side=new T.Shape([[.8,.05],[1.12,.05],[1.12,.95],[1.0,2.1],[.88,2.1],[.84,.95]].map(p=>new T.Vector2(...p))),tw=mesh(new T.ExtrudeGeometry(side,{depth:.15,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:1}),'black',[.075,0,0]);tw.rotation.y=-Math.PI/2;
+  const w=grp(cyl(.262,.13,'black',null,'z')),fan=grp();for(let i=0;i<12;i++){const b=box(.05,.15,.006,i%4?'gear':'lime',[0,.145,-.069]),p=grp(b);p.rotation.z=i*Math.PI/6;fan.add(p)}
+  for(const[r,m]of[[.255,'lime'],[.21,'gear'],[.165,'gear'],[.12,'gear'],[.075,'gear']]){const t=mesh(new T.TorusGeometry(r,r>.25?.006:.0045,8,48),m,[0,0,-.076]);t.castShadow=false;w.add(t)}
+  w.add(cyl(.045,.16,'black',null,'z'),cyl(.03,.165,'edge',null,'z'),fan);w.position.set(0,.36,.71);
+  const leg=[1,-1].map(x=>{const r=rod(.021,'black');r.aim(V([x*.27,.05,.34]),V([x*.085,.98,.87]));return r}),
+  mon=grp(box(.2,.15,.03,'black'),box(.17,.115,.004,'gear',[0,0,-.017]),box(.17,.012,.006,'lime',[0,.045,-.019]),box(.1,.035,.005,'edge',[-.02,-.005,-.019]));mon.position.set(0,1.36,.7);mon.rotation.x=.32;const arm=rod(.012,'black');arm.aim(V([0,1.33,.71]),V([0,1.22,.86]));
+  const pul=[1,-1].map(x=>cyl(.034,.022,'edge',[x*top[0],top[1],top[2]+.02],'x'));
+  return{o:[...cord,...h,tw,w,...leg,mon,arm,...pul,box(.34,.07,.16,'black',[0,2.12,.86]),box(.74,.024,1.36,'black',[0,-.004,.5]),box(.76,.012,1.38,'wood',[0,-.006,.5]),box(.6,.05,.07,'black',[0,.035,.34]),box(.62,.06,.09,'black',[0,.04,1.08])],x:[[0,2.2,1.05],[0,0,1.18]],
+   u:(J,q,ph)=>{fan.rotation.z=ph*Math.PI*4;['l','r'].forEach((c,i)=>{h[i].position.copy(J['h'+c]);h[i].quaternion.copy(B['ha'+c].quaternion).multiply(GRIP);cord[i].aim(V([(i?-1:1)*top[0],top[1],top[2]]),J['h'+c].clone().addScaledVector(V([0,1,0]).applyQuaternion(h[i].quaternion),.078*(V([0,1,0]).applyQuaternion(h[i].quaternion).y<0?-1:1)))})}}},
  bike:a=>{const ped=[box(.1,.025,.16,'gear'),box(.1,.025,.16,'gear')],cr=[rod(.014,'steel'),rod(.014,'steel')],C0=V([0,.42,.16]),h=[rod(.018,'steel'),rod(.018,'steel')],w=grp(cyl(a.fan?.36:.24,.05,'gear',null,'x'));if(a.fan)for(let i=0;i<8;i++){const b=box(.07,.27,.03,'plate',[0,.17*Math.cos(i*Math.PI/4),.17*Math.sin(i*Math.PI/4)]);b.rotation.x=i*Math.PI/4;w.add(b)}else w.add(cyl(.17,.06,'plate',null,'x'));w.position.set(0,a.fan?.42:.36,.72);
   const o=[...ped,...cr,...h,w,box(.5,.06,.08,'gear',[0,.03,-.5]),box(.5,.06,.08,'gear',[0,.03,.95]),box(.07,.07,1.45,'steel',[0,.1,.22]),box(.22,.06,.27,'gear',[0,.905,-.17]),(()=>{const r=rod(.03,'steel');r.aim(V([0,.1,.05]),V([0,.9,-.17]));return r})(),(()=>{const r=rod(.03,'steel');r.aim(V([0,.1,.45]),V([0,1.05,.5]));return r})(),box(.2,.14,.03,'gear',[0,1.2,.55])];
   return{o,x:[[0,0,1.05],[0,1.3,.6],[0,0,-.55]],u:(J,q,ph)=>{['l','r'].forEach((s,i)=>{const x=i?-1:1,p=J['f'+s].clone().add(V([0,-.09,.09]));p.x=x*.13;ped[i].position.copy(p);cr[i].aim(V([x*.06,C0.y,C0.z]),V([x*.07,p.y,p.z]));h[i].aim(a.fan?V([x*.24,.45,.4]):V([0,1.05,.5]),J['h'+s])});w.rotation.x=ph*(a.fan?-6.283:0)}}},
