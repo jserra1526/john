@@ -8,10 +8,10 @@ const css=el('style');css.textContent=`
 #demo .dt{position:sticky;top:0;z-index:2;background:#0a0a0a;color:#fff;border-bottom:6px solid #ffe600;padding:max(10px,env(safe-area-inset-top)) 16px 10px;display:flex;gap:12px;align-items:center}
 #demo h2{flex:1;font-stretch:62%;font-weight:900;font-size:clamp(28px,8.5vw,42px);line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
 #demo .dt button{min-height:48px;padding:0 18px;border:0;border-radius:4px;background:#ffe600;color:#0a0a0a;font-weight:700}
-#demo .dv{position:relative;height:50vh;height:50svh;min-height:280px;background:#c4c8cf}
+#demo .dv{position:relative;height:50vh;height:50svh;min-height:280px;background:#0e0f11}
 #demo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
-#demo .dc{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;color:#0a0a0a;font-weight:700;font-size:19px;line-height:1.15;pointer-events:none;text-shadow:0 0 3px #c4c8cf,0 0 3px #c4c8cf,0 0 5px #c4c8cf,0 0 8px #c4c8cf,0 0 8px #c4c8cf}
-#demo .dw{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#0a0a0a;font-weight:600}
+#demo .dc{position:absolute;left:12px;right:12px;bottom:8px;text-align:center;color:#fff;font-weight:700;font-size:19px;line-height:1.15;pointer-events:none;text-shadow:0 0 3px #0e0f11,0 0 3px #0e0f11,0 0 6px #0e0f11,0 0 9px #0e0f11}
+#demo .dw{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#fff;font-weight:600}
 #demo .dr{display:flex;gap:8px;max-width:720px;margin:auto;padding:10px 16px 0}
 #demo .dr button{flex:1;min-height:48px;border:1px solid var(--mute);border-radius:4px;background:var(--card);font-weight:600;padding:0 4px}
 #demo .dr button[aria-pressed=true]{background:#0a0a0a;color:#ffe600;border-color:light-dark(#0a0a0a,#ffe600)}
@@ -25,14 +25,13 @@ const D=el('dialog');D.id='demo';D.setAttribute('aria-labelledby','demoT');
 const h=el('h2'),X=el('button','','Close'),top=el('div','dt'),V=el('div','dv'),cv=el('canvas'),cap=el('div','dc'),wait=el('div','dw'),tabs=el('div','dr'),ctl=el('div','dr'),views=el('div','dr'),txt=el('div','dx');
 h.id='demoT';h.tabIndex=-1;X.type='button';cv.setAttribute('role','img');wait.setAttribute('role','status');top.append(h,X);V.append(cv,cap,wait);D.append(top,V,tabs,ctl,views,txt);document.body.append(D);
 const btn=(t,f,c)=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
-let cur=null,ph=0,play=true,slow=false,az=1,elv=.2,want=true,raf=0,last=0,shown=null,R=null,scene,cam,sun,lines,W=0,H=0,ready=null,by=null,T,dose='',opener=null;
+let cur=null,ph=0,play=true,slow=false,az=1,elv=.2,want=true,raf=0,last=0,shown=null,R=null,scene,cam,gym,W=0,H=0,ready=null,by=null,T,dose='',opener=null;
 const bp=btn('Pause',()=>setPlay(!play),'dp'),bs=btn('Slow',()=>{slow=!slow;bs.setAttribute('aria-pressed',slow)});bs.setAttribute('aria-pressed','false');ctl.append(bp,bs);
 const setPlay=p=>{play=p;bp.textContent=p?'Pause':'Play'};
 const VS=[['Best',null],['Front',0],['Side',90],['Back',180]].map(([t,v])=>{const b=btn(t,()=>view(v));b.v=v;views.append(b);return b});
 const mark=v=>VS.forEach(b=>b.setAttribute('aria-pressed',b.v===v));
 const view=v=>{az=(v==null?cur.v:v)*Math.PI/180;elv=.2;mark(v);want=true};
 const script=s=>new Promise((ok,no)=>{const e=el('script');e.src=s;e.onload=ok;e.onerror=()=>{e.remove();no(Error(s))};document.head.append(e)});
-const STAGE=0xc4c8cf;
 // each file loads once, whether the background or a tap asks first; a failed one can be asked for again
 const FILES=['mocap.js','moves.js','three.min.js','human.js','rig.js'],got={};
 const file=f=>got[f]||(got[f]=script(f).then(()=>{if(f==='moves.js'){by=Object.fromEntries(MOVES.map(m=>[m.id,m]));info()}},e=>{delete got[f];throw e}));
@@ -40,16 +39,13 @@ const files=async pause=>{for(const f of FILES){if(pause&&!got[f])await pause();
 const load=()=>ready||(ready=(async()=>{await files();T=window.THREE;
  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'})}catch(e){throw Error('gl')}
  R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
- scene=new T.Scene();scene.background=new T.Color(STAGE);scene.fog=new T.Fog(STAGE,9,17);cam=new T.PerspectiveCamera(32,1,.1,60);
- scene.add(new T.HemisphereLight(0xffffff,0x9a9a9a,.72));sun=new T.DirectionalLight(0xfff4e6,.95);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:2.8,bottom:-2.4,near:.5,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
- const fl=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:STAGE}));fl.rotation.x=-Math.PI/2;fl.position.y=-.012;const sh=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({color:0x101114,opacity:.3}));sh.rotation.x=-Math.PI/2;sh.position.y=-.006;sh.receiveShadow=true;
- lines=new T.Group();scene.add(fl,sh,lines,Rig.fig);await Rig.ready})().catch(e=>{ready=null;throw e}));
-const setLines=st=>{while(lines.children.length)lines.children[0].geometry.dispose(),lines.remove(lines.children[0]);const p=[];for(let i=-24;i<=24;i++)p.push(-9,0,i*st,9,0,i*st);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const l=new T.LineSegments(g,new T.LineBasicMaterial({color:0xb2b7bf}));l.position.y=-.009;lines.add(l)};
+ scene=new T.Scene();cam=new T.PerspectiveCamera(32,1,.1,60);
+ gym=Rig.stage(scene);scene.add(Rig.fig);await Rig.ready})().catch(e=>{ready=null;throw e}));
 const measure=x=>{if(x.P)return x.P;const P=Rig.points(x);return x.P={P,c:new T.Box3().setFromPoints(P).getCenter(new T.Vector3())}};
-const swap=x=>{if(shown===x)return;if(shown)scene.remove(Rig.gear(shown).g);scene.add(Rig.gear(x).g);shown=x;Rig.paint(x);const a=x.adv||0;setLines(a?a/Math.max(1,Math.round(a/.7)):.7)};
+const swap=x=>{if(shown===x)return;if(shown)scene.remove(Rig.gear(shown).g);scene.add(Rig.gear(x).g);shown=x;Rig.paint(x);const a=x.adv||0;gym.setLines(a?a/Math.max(1,Math.round(a/.7)):.7)};
 const place=(x,p,asp)=>{const{P,c}=measure(x),d=new T.Vector3(Math.sin(az)*Math.cos(elv),Math.sin(elv),Math.cos(az)*Math.cos(elv)),r=new T.Vector3(Math.cos(az),0,-Math.sin(az)),u=new T.Vector3().crossVectors(d,r),tv=Math.tan(cam.fov*Math.PI/360),th=tv*asp;let Z=1.5;
  for(const q of P){const v=q.clone().sub(c),f=v.dot(d);Z=Math.max(Z,f+Math.abs(v.dot(r))*1.06/th+.1/th,f+Math.abs(v.dot(u))*1.1/tv+.1/tv)}
- const t=c.clone();t.z+=(x.adv||0)*p;cam.aspect=asp;cam.position.copy(t).addScaledVector(d,Z);if(cam.position.y<.12)cam.position.y=.12;cam.lookAt(t);cam.updateProjectionMatrix();scene.fog.near=Z+4;scene.fog.far=Z+12;sun.target.position.set(0,.6,t.z);sun.position.set(2.4,5.2,t.z+2.6)};
+ const t=c.clone();t.z+=(x.adv||0)*p;cam.aspect=asp;cam.position.copy(t).addScaledVector(d,Z);if(cam.position.y<.12)cam.position.y=.12;cam.lookAt(t);cam.updateProjectionMatrix();gym.follow(t,az,Z,x.adv||0,p)};
 const draw=()=>{const w=V.clientWidth,k=V.clientHeight;if(!w||!k)return;if(w!==W||k!==H){W=w;H=k;R.setSize(W,H,false)}swap(cur);measure(cur);const s=Rig.set(cur,ph);place(cur,cur.cut&&cur.adv?0:ph,W/H);R.render(scene,cam);if(cap.textContent!==s.t)cap.textContent=s.t};
 const loop=t=>{raf=0;if(!D.open)return;raf=requestAnimationFrame(loop);const dt=Math.min(.06,(t-last)/1000||0);last=t;if(V.clientWidth!==W||V.clientHeight!==H)want=true;if(play){ph=(ph+dt*(slow?.4:1)/Rig.build(cur).T)%1;want=true}if(want&&D.scrollTop<V.offsetTop+V.offsetHeight){want=false;draw()}};
 let ids=[],k=0;
