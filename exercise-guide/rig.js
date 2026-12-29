@@ -170,9 +170,9 @@ const eq={
  trx:a=>{const r=[rod(.01,'plate'),rod(.01,'plate')],h=[cyl(.016,.14,'gear',null,'x'),cyl(.016,.14,'gear',null,'x')];return{o:[...r,...h,cyl(.02,1.4,'steel',a.at,'x'),post(.7,a.at[2],a.at[1]),post(-.7,a.at[2],a.at[1])],x:[a.at],u:J=>{r[0].aim(V(a.at),J.hl);r[1].aim(V(a.at),J.hr);h[0].position.copy(J.hl);h[1].position.copy(J.hr)}}},
  rope:()=>{const N=26,r=[...Array(N)].map(()=>rod(.007,'plate'));return{o:r,x:[[0,2.15,0]],u:(J,q,ph)=>{const an=ph*4*Math.PI,c=mid(J.hl,J.hr),w=J.hl.x;let last=null;for(let i=0;i<=N;i++){const u=i/N,s=Math.sin(u*Math.PI),k=Math.pow(s,.6),pt=V([w*Math.cos(u*Math.PI)*(1+.25*s),c.y+Math.cos(an)*k*(Math.cos(an)<0?c.y-.03:1.1),c.z-Math.sin(an)*k*.85]);if(last)r[i-1].aim(last,pt);last=pt}}}},
  // HYROX race sled to scale: 1.02 m long, .6 m wide, poles to 1 m. For the pull the poles come off and a rope clips to the front.
- sled:a=>{const pl=a?.pull,Z=pl?.41:.37,g=grp();for(const x of[.27,-.27]){g.add(box(.06,.05,.92,'gear',[x,.035,Z]));for(const e of[1,-1]){const t=box(.06,.02,.09,'gear',[x,.042,Z+e*.485]);t.rotation.x=-e*.45;g.add(t);
+ sled:a=>{const pl=a?.pull,Z=pl?.41:.37,X=pl?.27:.31,g=grp();for(const x of[X,-X]){g.add(box(.06,.05,.92,'gear',[x,.035,Z]));for(const e of[1,-1]){const t=box(.06,.02,.09,'gear',[x,.042,Z+e*.485]);t.rotation.x=-e*.45;g.add(t);
    g.add(cyl(.032,.1,'gear',[x,.1,Z+e*.37]));if(!pl)g.add(cyl(.024,.85,'pole',[x,.575,Z+e*.37]))}}
-  for(const e of[.37,.13,-.13,-.37])g.add(box(.54,.03,.05,'gear',[0,.05,Z+e]));for(const x of[.13,-.13])g.add(box(.04,.028,.28,'gear',[x,.05,Z]));
+  for(const e of[.37,.13,-.13,-.37])g.add(box(X*2,.03,.05,'gear',[0,.05,Z+e]));for(const x of[.13,-.13])g.add(box(.04,.028,.28,'gear',[x,.05,Z]));
   g.add(cyl(.025,.8,'steel',[0,.455,Z]));for(let i=0;i<4;i++)g.add(cyl(.215,.052,'gear',[0,.095+i*.06,Z]),cyl(.15,.06,'pole',[0,.095+i*.06,Z]),cyl(.06,.062,'plate',[0,.095+i*.06,Z]));
   const N=9,M=[.5,1.1],r=[...Array(N*2+1)].map(()=>rod(.015,'rope')),mk=M.map(()=>rod(.0165,'plate')),o=[g];if(pl){const c=mesh(new T.TorusGeometry(.13,.015,8,28),'rope',[-.72,.015,-.5]),c2=mesh(new T.TorusGeometry(.1,.015,8,28),'rope',[-.69,.038,-.48]);c.rotation.x=c2.rotation.x=Math.PI/2;
    o.push(...r,...mk,c,c2,box(1.5,.006,.05,'steel',[0,.003,.5]),box(1.5,.006,.05,'steel',[0,.003,-1.75]))}
